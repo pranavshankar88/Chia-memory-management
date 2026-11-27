@@ -1,0 +1,26 @@
+
+--- Starting CHIA Loop Iteration 1 ---
+[Memory] Initial Host RAM Used: 3478.64 MB (Available: 4168.00 MB)
+[Admission] Reservation granted for 500.00 MB.
+[Prompt Compaction] Raw transcript size: 10245 chars
+[Prompt Compaction] Compacted size: 249 chars (97.6% reduction)
+[Artifact Compression] Log size: 30500 bytes -> 203 bytes (Ratio: 0.01x)
+[Memory] Final Host RAM Used: 3558.28 MB
+
+--- Starting CHIA Loop Iteration 2 ---
+[Memory] Initial Host RAM Used: 3558.28 MB (Available: 4088.37 MB)
+[Admission] Reservation granted for 500.00 MB.
+[Prompt Compaction] Raw transcript size: 10245 chars
+[Prompt Compaction] Compacted size: 249 chars (97.6% reduction)
+[Artifact Compression] Log size: 30500 bytes -> 203 bytes (Ratio: 0.01x)
+[Memory] Final Host RAM Used: 3585.66 MB
+
+--- Starting CHIA Loop Iteration 3 ---
+[Memory] Initial Host RAM Used: 3585.66 MB (Available: 4060.99 MB)
+[Admission] Reservation granted for 500.00 MB.
+[Prompt Compaction] Raw transcript size: 10245 chars
+[Prompt Compaction] Compacted size: 249 chars (97.6% reduction)
+[Artifact Compression] Log size: 30500 bytes -> 203 bytes (Ratio: 0.01x)
+[Memory] Final Host RAM Used: 3577.42 MB
+
+[Results] Wrote /home/pranav/is/chia/results.md

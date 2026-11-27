@@ -279,6 +279,9 @@ class OpenAICompatLLM(LLMCallBase):
         token_provider: Optional[Callable[[], str]] = None,
         max_tokens: int = 16000,
         max_tool_iterations: int = 100,
+        observation_masking: bool = True,
+        recent_tool_observations: int = 4,
+        max_observation_chars: int = 4000,
         client_kwargs: Optional[dict] = None,
         dangerously_skip_permissions=UNSET,
         config=UNSET,
@@ -298,6 +301,9 @@ class OpenAICompatLLM(LLMCallBase):
         self.token_provider = token_provider
         self.max_tokens = max_tokens
         self.max_tool_iterations = max_tool_iterations
+        self.observation_masking = observation_masking
+        self.recent_tool_observations = recent_tool_observations
+        self.max_observation_chars = max_observation_chars
         self.client_kwargs = client_kwargs or {}
         self.logger = logging.getLogger(logging_name)
         self._last_metadata: dict = {}
@@ -513,9 +519,23 @@ class OpenAICompatLLM(LLMCallBase):
             final_text = ""
 
             for _ in range(self.max_tool_iterations):
+                request_messages = messages
+                if self.observation_masking:
+                    from chia.models.context import (
+                        ObservationMaskPolicy,
+                        compact_messages,
+                    )
+
+                    request_messages = compact_messages(
+                        messages,
+                        ObservationMaskPolicy(
+                            recent_tool_observations=self.recent_tool_observations,
+                            max_observation_chars=self.max_observation_chars,
+                        ),
+                    )
                 kwargs: dict = {
                     "model": self.model,
-                    "messages": messages,
+                    "messages": request_messages,
                     "max_tokens": self.max_tokens,
                 }
                 if tool_schemas:

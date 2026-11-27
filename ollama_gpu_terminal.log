@@ -1,0 +1,200 @@
+{
+  "model": "qwen2.5:0.5b",
+  "repetitions": 5,
+  "gpu_initial": {
+    "name": "NVIDIA GeForce GTX 1650",
+    "memory_used_mib": 527,
+    "memory_total_mib": 4096
+  },
+  "baseline": {
+    "case": "baseline_raw_prompt",
+    "message_chars": 6194,
+    "samples": [
+      {
+        "iteration": 1,
+        "elapsed_ms": 5445.391491000009,
+        "prompt_eval_count": 1231,
+        "eval_count": 16,
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 0,
+          "memory_total_mib": 4096
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "response": "The latest result is that the timing passes at 500 MHz."
+      },
+      {
+        "iteration": 2,
+        "elapsed_ms": 129.14467399968999,
+        "prompt_eval_count": 1231,
+        "eval_count": 16,
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "response": "The latest result is that the timing passes at 500 MHz."
+      },
+      {
+        "iteration": 3,
+        "elapsed_ms": 125.74953199964511,
+        "prompt_eval_count": 1231,
+        "eval_count": 16,
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "response": "The latest result is that the timing passes at 500 MHz."
+      },
+      {
+        "iteration": 4,
+        "elapsed_ms": 122.5751969996054,
+        "prompt_eval_count": 1231,
+        "eval_count": 16,
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "response": "The latest result is that the timing passes at 500 MHz."
+      },
+      {
+        "iteration": 5,
+        "elapsed_ms": 122.18363600004523,
+        "prompt_eval_count": 1231,
+        "eval_count": 16,
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "response": "The latest result is that the timing passes at 500 MHz."
+      }
+    ],
+    "mean_latency_ms": 1189.008905999799,
+    "min_latency_ms": 122.18363600004523,
+    "max_latency_ms": 5445.391491000009
+  },
+  "optimized": {
+    "case": "optimized_compacted_prompt",
+    "message_chars": 214,
+    "samples": [
+      {
+        "iteration": 1,
+        "elapsed_ms": 237.45361600049364,
+        "prompt_eval_count": 106,
+        "eval_count": 16,
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "response": "The latest result is that the timing passes at 500 MHz."
+      },
+      {
+        "iteration": 2,
+        "elapsed_ms": 104.3796919993838,
+        "prompt_eval_count": 106,
+        "eval_count": 16,
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "response": "The latest result is that the timing passes at 500 MHz."
+      },
+      {
+        "iteration": 3,
+        "elapsed_ms": 103.53184400082682,
+        "prompt_eval_count": 106,
+        "eval_count": 16,
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "response": "The latest result is that the timing passes at 500 MHz."
+      },
+      {
+        "iteration": 4,
+        "elapsed_ms": 101.79986200000712,
+        "prompt_eval_count": 106,
+        "eval_count": 16,
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "response": "The latest result is that the timing passes at 500 MHz."
+      },
+      {
+        "iteration": 5,
+        "elapsed_ms": 104.12056199947983,
+        "prompt_eval_count": 106,
+        "eval_count": 16,
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 527,
+          "memory_total_mib": 4096
+        },
+        "response": "The latest result is that the timing passes at 500 MHz."
+      }
+    ],
+    "mean_latency_ms": 130.25711520003824,
+    "min_latency_ms": 101.79986200000712,
+    "max_latency_ms": 237.45361600049364
+  },
+  "latency_change_percent": -89.04489995468039,
+  "prompt_reduction_percent": 96.54504359057152,
+  "quality_check": "responses were captured; this is not a hardware pass/fail oracle"
+}

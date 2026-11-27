@@ -1,0 +1,140 @@
+{
+  "design": "toy_design/toy_alu.sv + toy_alu_tb.sv",
+  "iterations_per_case": 5,
+  "build_ms": 100.46588799991696,
+  "baseline": {
+    "case": "baseline",
+    "samples": [
+      {
+        "iteration": 1,
+        "elapsed_ms": 6.450944000107484,
+        "passed": true,
+        "prompt_chars": 5164,
+        "log_original_bytes": 272,
+        "log_compressed_bytes": 230,
+        "memory_before_used_bytes": 3413827584,
+        "memory_after_used_bytes": 3414003712,
+        "predicted_next_peak_bytes": 3926104268
+      },
+      {
+        "iteration": 2,
+        "elapsed_ms": 7.298432999959914,
+        "passed": true,
+        "prompt_chars": 5164,
+        "log_original_bytes": 272,
+        "log_compressed_bytes": 233,
+        "memory_before_used_bytes": 3414003712,
+        "memory_after_used_bytes": 3414003712,
+        "predicted_next_peak_bytes": 3926104268
+      },
+      {
+        "iteration": 3,
+        "elapsed_ms": 6.166435000068304,
+        "passed": true,
+        "prompt_chars": 5164,
+        "log_original_bytes": 272,
+        "log_compressed_bytes": 232,
+        "memory_before_used_bytes": 3414003712,
+        "memory_after_used_bytes": 3414003712,
+        "predicted_next_peak_bytes": 3926104268
+      },
+      {
+        "iteration": 4,
+        "elapsed_ms": 6.649964999951408,
+        "passed": true,
+        "prompt_chars": 5164,
+        "log_original_bytes": 272,
+        "log_compressed_bytes": 233,
+        "memory_before_used_bytes": 3414003712,
+        "memory_after_used_bytes": 3414204416,
+        "predicted_next_peak_bytes": 3926335078
+      },
+      {
+        "iteration": 5,
+        "elapsed_ms": 8.608242000036626,
+        "passed": true,
+        "prompt_chars": 5164,
+        "log_original_bytes": 272,
+        "log_compressed_bytes": 233,
+        "memory_before_used_bytes": 3414204416,
+        "memory_after_used_bytes": 3414433792,
+        "predicted_next_peak_bytes": 3926598860
+      }
+    ],
+    "mean_ms": 7.034803800024747,
+    "median_ms": 6.649964999951408,
+    "p95_ms": 7.298432999959914,
+    "pass_count": 5,
+    "prompt_chars": 5164
+  },
+  "optimized": {
+    "case": "optimized",
+    "samples": [
+      {
+        "iteration": 1,
+        "elapsed_ms": 6.665793999900416,
+        "passed": true,
+        "prompt_chars": 188,
+        "log_original_bytes": 272,
+        "log_compressed_bytes": 234,
+        "memory_before_used_bytes": 3414433792,
+        "memory_after_used_bytes": 3415035904,
+        "predicted_next_peak_bytes": 3927291289
+      },
+      {
+        "iteration": 2,
+        "elapsed_ms": 6.8085709999650135,
+        "passed": true,
+        "prompt_chars": 188,
+        "log_original_bytes": 272,
+        "log_compressed_bytes": 234,
+        "memory_before_used_bytes": 3415035904,
+        "memory_after_used_bytes": 3415240704,
+        "predicted_next_peak_bytes": 3927526809
+      },
+      {
+        "iteration": 3,
+        "elapsed_ms": 6.094994999784831,
+        "passed": true,
+        "prompt_chars": 188,
+        "log_original_bytes": 272,
+        "log_compressed_bytes": 233,
+        "memory_before_used_bytes": 3415240704,
+        "memory_after_used_bytes": 3415240704,
+        "predicted_next_peak_bytes": 3927526809
+      },
+      {
+        "iteration": 4,
+        "elapsed_ms": 7.688044999895283,
+        "passed": true,
+        "prompt_chars": 188,
+        "log_original_bytes": 272,
+        "log_compressed_bytes": 233,
+        "memory_before_used_bytes": 3415240704,
+        "memory_after_used_bytes": 3416043520,
+        "predicted_next_peak_bytes": 3928450047
+      },
+      {
+        "iteration": 5,
+        "elapsed_ms": 7.26719499994033,
+        "passed": true,
+        "prompt_chars": 188,
+        "log_original_bytes": 272,
+        "log_compressed_bytes": 233,
+        "memory_before_used_bytes": 3416043520,
+        "memory_after_used_bytes": 3416645632,
+        "predicted_next_peak_bytes": 3929142476
+      }
+    ],
+    "mean_ms": 6.904919999897174,
+    "median_ms": 6.8085709999650135,
+    "p95_ms": 7.26719499994033,
+    "pass_count": 5,
+    "prompt_chars": 188
+  },
+  "prompt_reduction_percent": 96.35941130906274,
+  "quality": {
+    "baseline_pass_count": 5,
+    "optimized_pass_count": 5
+  }
+}

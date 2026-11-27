@@ -13,6 +13,7 @@ from chia.chipyard.state_def import BuildArtifact, RunResult, WaveWindow
 from chia.trace.profiler import get_profiler
 from chia.chipyard.numa_prefix import get_numa_prefix
 from chia.base.ChiaFunction import ChiaFunction
+from chia.simulators.artifacts import compress_text_log, convert_vcd_to_fst
 
 
 # Maximum number of wave windows supported (matches the binder's compile-time
@@ -245,6 +246,8 @@ class VerilatorRunNode:
         aws_session_token: str = "",
         aws_region: str = "",
         keep_waveform: bool = False,
+        waveform_format: str = "vcd",
+        compress_logs: bool = False,
     ) -> RunResult:
         """Run the simulator and pipe stderr through spike-dasm.
 
@@ -297,7 +300,26 @@ class VerilatorRunNode:
         dasm_proc.wait()
         outfile.close()
 
-        # Optionally upload .vcd / .out / .log to S3 BEFORE we wipe task_dir.
+        if waveform_format not in {"vcd", "fst"}:
+            raise ValueError(f"waveform_format must be 'vcd' or 'fst', got {waveform_format!r}")
+        waveform_local = os.path.join(self._task_dir, f"{basename}.vcd")
+        if waveform_format == "fst" and os.path.isfile(waveform_local):
+            convert_vcd_to_fst(waveform_local, remove_source=True)
+            waveform_local = os.path.join(self._task_dir, f"{basename}.fst")
+
+        compressed_out_size_bytes = 0
+        compressed_log_size_bytes = 0
+        compressed_out_path = out_path
+        compressed_log_path = log_path
+        if compress_logs:
+            compressed_out = compress_text_log(out_path)
+            compressed_log = compress_text_log(log_path)
+            compressed_out_path = compressed_out.path
+            compressed_log_path = compressed_log.path
+            compressed_out_size_bytes = compressed_out.compressed_bytes
+            compressed_log_size_bytes = compressed_log.compressed_bytes
+
+        # Optionally upload waveform/log artifacts to S3 BEFORE we wipe task_dir.
         # The .vcd only exists when capture_waveform was on; _upload_file_to_s3
         # treats a missing local file as a soft skip.
         vcd_s3_path = ""
@@ -311,11 +333,10 @@ class VerilatorRunNode:
                 aws_session_token=aws_session_token,
                 aws_region=aws_region,
             )
-            vcd_local = os.path.join(self._task_dir, f"{basename}.vcd")
             vcd_s3_path, vcd_size_bytes = self._upload_file_to_s3(
-                vcd_local, s3_path, **aws_kwargs)
-            out_s3_path, _ = self._upload_file_to_s3(out_path, s3_path, **aws_kwargs)
-            log_s3_path, _ = self._upload_file_to_s3(log_path, s3_path, **aws_kwargs)
+                waveform_local, s3_path, **aws_kwargs)
+            out_s3_path, _ = self._upload_file_to_s3(compressed_out_path, s3_path, **aws_kwargs)
+            log_s3_path, _ = self._upload_file_to_s3(compressed_log_path, s3_path, **aws_kwargs)
 
         # Keep the VCD on this worker's disk for later collect_waveform()
         # pickup (the S3-free transfer path). Moved OUT of the task dir so
@@ -325,22 +346,21 @@ class VerilatorRunNode:
         vcd_kept_path = ""
         vcd_node_id = ""
         if keep_waveform:
-            vcd_local = os.path.join(self._task_dir, f"{basename}.vcd")
-            if os.path.isfile(vcd_local):
+            if os.path.isfile(waveform_local):
                 import ray
                 keep_dir = os.path.join(
                     os.path.dirname(self._task_dir), _WAVEFORMS_SUBDIR)
                 os.makedirs(keep_dir, exist_ok=True)
                 vcd_kept_path = os.path.join(
-                    keep_dir, f"{uuid.uuid4().hex[:8]}-{basename}.vcd")
-                shutil.move(vcd_local, vcd_kept_path)
+                    keep_dir, f"{uuid.uuid4().hex[:8]}-{basename}.{waveform_format}")
+                shutil.move(waveform_local, vcd_kept_path)
                 vcd_node_id = ray.get_runtime_context().get_node_id()
                 vcd_size_bytes = os.path.getsize(vcd_kept_path)
                 self.logger.info(
                     f"Kept waveform at {vcd_kept_path} ({vcd_size_bytes} bytes)")
             else:
                 self.logger.warning(
-                    f"keep_waveform set but no VCD at {vcd_local} "
+                    f"keep_waveform set but no waveform at {waveform_local} "
                     f"(was capture_waveform on and did the sim start?)")
 
         result = RunResult(
@@ -355,6 +375,9 @@ class VerilatorRunNode:
             vcd_node_id=vcd_node_id,
             out_s3_path=out_s3_path,
             log_s3_path=log_s3_path,
+            waveform_format=waveform_format,
+            compressed_out_size_bytes=compressed_out_size_bytes,
+            compressed_log_size_bytes=compressed_log_size_bytes,
             wave_windows=list(wave_windows),
         )
 
@@ -397,6 +420,8 @@ class VerilatorRunNode:
         aws_session_token: str = "",
         aws_region: str = "",
         keep_waveform: bool = False,
+        waveform_format: str = "vcd",
+        compress_logs: bool = False,
     ) -> RunResult:
         """Run one test ELF on the prebuilt Chipyard Verilator simulator.
 
@@ -556,6 +581,8 @@ class VerilatorRunNode:
             aws_session_token=aws_session_token,
             aws_region=aws_region,
             keep_waveform=keep_waveform,
+            waveform_format=waveform_format,
+            compress_logs=compress_logs,
         )
 
     def run_metasim(

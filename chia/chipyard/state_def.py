@@ -208,6 +208,9 @@ class RunResult:
     # upload_to_s3=True; "" when no upload).
     out_s3_path: str = ""
     log_s3_path: str = ""
+    waveform_format: str = "vcd"
+    compressed_out_size_bytes: int = 0
+    compressed_log_size_bytes: int = 0
     wave_windows: list["WaveWindow"] = field(default_factory=list) # echoes the windows the run was configured with
 
 

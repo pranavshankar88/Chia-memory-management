@@ -1,0 +1,341 @@
+{
+  "server": "vllm 0.6.6.post1",
+  "model": "/home/pranav/.cache/huggingface/models/Qwen2.5-0.5B-Instruct",
+  "repetitions": 5,
+  "gpu_initial": {
+    "name": "NVIDIA GeForce GTX 1650",
+    "memory_used_mib": 3021,
+    "memory_total_mib": 4096,
+    "gpu_utilization_percent": 78
+  },
+  "raw": {
+    "case": "baseline_raw_prompt",
+    "message_chars": 6194,
+    "prompt_tokens": 1226,
+    "samples": [
+      {
+        "iteration": 1,
+        "elapsed_ms": 6314.580830992782,
+        "prompt_tokens": 1226,
+        "completion_tokens": 7,
+        "response": "I will preserve the interface.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 0
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 22
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        }
+      },
+      {
+        "iteration": 2,
+        "elapsed_ms": 19868.065251008375,
+        "prompt_tokens": 1226,
+        "completion_tokens": 7,
+        "response": "I will preserve the interface.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 22
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 3
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        }
+      },
+      {
+        "iteration": 3,
+        "elapsed_ms": 19987.040061008884,
+        "prompt_tokens": 1226,
+        "completion_tokens": 7,
+        "response": "I will preserve the interface.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 3
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 23
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        }
+      },
+      {
+        "iteration": 4,
+        "elapsed_ms": 4198.946339005488,
+        "prompt_tokens": 1226,
+        "completion_tokens": 7,
+        "response": "I will preserve the interface.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 23
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 100
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        }
+      },
+      {
+        "iteration": 5,
+        "elapsed_ms": 3509.5303220005007,
+        "prompt_tokens": 1226,
+        "completion_tokens": 7,
+        "response": "I will preserve the interface.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 100
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 100
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        }
+      }
+    ],
+    "mean_latency_ms": 10775.632560803206,
+    "median_latency_ms": 6314.580830992782
+  },
+  "compacted": {
+    "case": "optimized_compacted_prompt",
+    "message_chars": 214,
+    "prompt_tokens": 101,
+    "samples": [
+      {
+        "iteration": 1,
+        "elapsed_ms": 1018.046223995043,
+        "prompt_tokens": 101,
+        "completion_tokens": 14,
+        "response": "The latest result shows timing passing at 500 MHz.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 100
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 32
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        }
+      },
+      {
+        "iteration": 2,
+        "elapsed_ms": 869.187599993893,
+        "prompt_tokens": 101,
+        "completion_tokens": 14,
+        "response": "The latest result shows timing passing at 500 MHz.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 71
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 78
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        }
+      },
+      {
+        "iteration": 3,
+        "elapsed_ms": 826.661500002956,
+        "prompt_tokens": 101,
+        "completion_tokens": 14,
+        "response": "The latest result shows timing passing at 500 MHz.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 78
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 78
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        }
+      },
+      {
+        "iteration": 4,
+        "elapsed_ms": 832.8202050033724,
+        "prompt_tokens": 101,
+        "completion_tokens": 14,
+        "response": "The latest result shows timing passing at 500 MHz.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 78
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 78
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        }
+      },
+      {
+        "iteration": 5,
+        "elapsed_ms": 813.2085450051818,
+        "prompt_tokens": 101,
+        "completion_tokens": 14,
+        "response": "The latest result shows timing passing at 500 MHz.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 78
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3021,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 78
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        }
+      }
+    ],
+    "mean_latency_ms": 871.9848148000892,
+    "median_latency_ms": 832.8202050033724
+  },
+  "prompt_character_reduction_percent": 96.54504359057152,
+  "prompt_token_reduction_percent": 91.76182707993475
+}
