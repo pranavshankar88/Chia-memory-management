@@ -46,3 +46,5 @@ docs/_build/
 # User-specific outputs and scratch
 *-log
 out/
+stress_*.jsonl
+__pycache__/
