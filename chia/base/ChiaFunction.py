@@ -453,16 +453,16 @@ def _chia_trampoline_profiled(func, call_id, dispatch_meta, _chia_bypass_state_,
     try:
         with _pid_tracking_scope():
             t0 = _time.perf_counter()
-            from chia.cluster.memory import snapshot_memory
-            memory_before = snapshot_memory()
-            result = func(*args, **kwargs)
-            memory_after = snapshot_memory()
+            from chia.cluster.memory import ProcessTreePeakSampler, read_memory_snapshot
+            memory_before = read_memory_snapshot()
+            with ProcessTreePeakSampler() as _chia_mem_sampler:
+                result = func(*args, **kwargs)
+            memory_after = read_memory_snapshot()
             profiler.add_info({
                 "memory_before": memory_before.to_dict(),
                 "memory_after": memory_after.to_dict(),
-                "memory_peak_bytes": max(
-                    memory_before.used_bytes, memory_after.used_bytes
-                ),
+                "memory_peak_bytes": _chia_mem_sampler.peak_rss_bytes,
+                "memory_peak_source": "process_tree_rss",
             })
             extra = profiler._pop_extra()
             elapsed = _time.perf_counter() - t0

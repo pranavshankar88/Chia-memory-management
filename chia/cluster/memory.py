@@ -220,3 +220,84 @@ def node_memory_resources(snapshot: MemorySnapshot) -> Mapping[str, float]:
             kv_cache_used_fraction=snapshot.kv_cache_fraction,
         )
     return result
+
+
+class ProcessTreePeakSampler:
+    """Track the peak resident memory (RSS) of this process and its children.
+
+    Use it as a context manager around a task. A background thread samples the
+    RSS of the current process plus every child (for example a Verilator
+    binary started with subprocess) and keeps the largest total it saw.
+
+    RSS counts shared pages once per process, so the total can overstate real
+    use when children share memory. It still tracks a tool's own footprint much
+    better than system-wide used memory, which includes unrelated programs.
+    If psutil is missing or the process cannot be inspected, ``available`` is
+    False and the peak stays 0, so profiling never breaks the task itself.
+    """
+
+    def __init__(self, *, interval_seconds: float = 0.05, pid: int | None = None):
+        if interval_seconds <= 0:
+            raise ValueError("interval_seconds must be positive")
+        self.interval_seconds = interval_seconds
+        self._pid = os.getpid() if pid is None else pid
+        self._stop = threading.Event()
+        self._thread: threading.Thread | None = None
+        self._peak = 0
+        self._samples = 0
+        self.available = False
+
+    @property
+    def peak_rss_bytes(self) -> int:
+        return self._peak
+
+    @property
+    def sample_count(self) -> int:
+        return self._samples
+
+    @staticmethod
+    def _tree_rss(root) -> int:
+        import psutil
+
+        total = 0
+        try:
+            processes = [root] + root.children(recursive=True)
+        except psutil.Error:
+            return 0
+        for proc in processes:
+            try:
+                total += proc.memory_info().rss
+            except psutil.Error:
+                pass  # the child exited between listing and reading
+        return total
+
+    def _record(self, root) -> None:
+        self._peak = max(self._peak, self._tree_rss(root))
+        self._samples += 1
+
+    def _run(self, root) -> None:
+        while True:
+            self._record(root)
+            if self._stop.wait(self.interval_seconds):
+                break
+        self._record(root)
+
+    def __enter__(self) -> "ProcessTreePeakSampler":
+        try:
+            import psutil
+
+            root = psutil.Process(self._pid)
+        except Exception:
+            return self
+        self.available = True
+        self._thread = threading.Thread(
+            target=self._run, args=(root,), name="chia-peak-rss", daemon=True
+        )
+        self._thread.start()
+        return self
+
+    def __exit__(self, exc_type, exc, tb) -> bool:
+        if self._thread is not None:
+            self._stop.set()
+            self._thread.join(timeout=2.0)
+        return False
