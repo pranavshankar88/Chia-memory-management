@@ -31,16 +31,24 @@ calls a CHIA loop makes.
 
 ## 2. Standalone harness (no Ray), 8 seeds
 
-| Policy | Runs with kills | Wall |
-|---|---|---|
-| No control (baseline) | 8 of 8 | n/a (stalls or heavy kills) |
-| Fixed concurrency 2 | 2 of 8 | 30.1 s |
-| Fixed concurrency 3 | 4 of 8 | 28.3 s |
-| Warm-started admission | 0 of 8 | 32.2 s |
+Raw data: `stress/results/mixed_eval_seeds11-18.jsonl` (40 runs, 9 jobs each).
 
-Unmanaged oversubscription under a hard cap can stall for tens of minutes with
-no kill at all (memory pressure stall near 94%). Admission gave zero kills at
-within about 7% of fixed 2 and 14% of fixed 3. It needs known peaks to start.
+| Policy (label) | Runs with kills | Mean kills | Wall, s (sd) | Max concurrency |
+|---|---|---|---|---|
+| No control (baseline) | 8 of 8 | 4.6 | 37.6 (4.2) | 9 |
+| Fixed concurrency 2 | 2 of 8 | 0.2 | 30.1 (2.5) | 2 |
+| Fixed concurrency 3 | 4 of 8 | 0.9 | 28.3 (4.3) | 3 |
+| Admission, default settings (adm_default) | 0 of 8 | 0.0 | 36.9 (1.5) | 3 |
+| Admission, warm-started (adm_warm) | 0 of 8 | 0.0 | 32.2 (1.1) | 4 |
+
+All jobs finished in every run and no run hit the deadline. In this 9-job
+setting the baseline did not stall: it finished every run, paying about 4.6
+kills per run in retries. A stall with no kills at all (memory pressure stall
+near 94% for tens of minutes) was seen in an earlier, larger sweep that is not
+part of this data. Both admission variants were kill-free in all 8 runs.
+Warm-starting from known peaks made admission about 13% faster than the
+default-settings run (36.9 s to 32.2 s) and put it within about 7% of fixed 2
+and 14% of fixed 3.
 
 ## 3. Real ChiaFunction calls on Ray, 8 seeds
 
@@ -58,6 +66,11 @@ run. Ray default never finished all 9 in any run. In the seed 11 runs, Ray's own
 OOM monitor never acted: with it on or off, every failure was a kernel cgroup
 kill (the error types were all job failures and the kill counts matched the
 cgroup oom_kill events).
+
+The same workload is much harsher here than in section 2: Ray default averaged
+18.5 kills and never finished all 9 jobs, against 4.6 kills and every run
+complete without Ray. Ray's own processes use part of the 3 GB cap, which is
+a likely cause, but this has not been isolated.
 
 ## 4. Findings
 
