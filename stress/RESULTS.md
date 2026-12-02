@@ -54,8 +54,10 @@ within about 7% of fixed 2 and 14% of fixed 3. It needs known peaks to start.
 | Ledger, margin 1.0 / 0 MiB | 8 of 8 | 0.0 | 37.3 (7.0) | 2430 | 1187 |
 
 The cap is 3072 MiB. Every arm except Ray default finished all 9 jobs in every
-run. Ray default never finished all 9 in any run. Ray's own OOM monitor never
-acted: with it on or off, every failure was a kernel cgroup kill.
+run. Ray default never finished all 9 in any run. In the seed 11 runs, Ray's own
+OOM monitor never acted: with it on or off, every failure was a kernel cgroup
+kill (the error types were all job failures and the kill counts matched the
+cgroup oom_kill events).
 
 ## 4. Findings
 
@@ -66,7 +68,7 @@ acted: with it on or off, every failure was a kernel cgroup kill.
    safe setting here. The right number depends on the job mix: 3 CPUs was
    kill-free in only 2 of 8 runs.
 3. **The ledger removes the remaining kills without anyone choosing a
-   concurrency.** 0 kills in all 24 ledger runs of the margin sweep, 20 to 21%
+   concurrency.** 0 kills in all 24 ledger runs of the margin sweep, 19 to 20%
    lower peak anonymous memory than the default arm and 7 to 8% lower than
    fixed 2.
 4. **The price is latency, and part of it is safety margin.** Wall time was
@@ -132,11 +134,15 @@ minutes, so a kill is likely far more expensive than here, but this has not
 been tested with long jobs.
 
 ## 9. Reproduce
+
+```
 export PYTHONPATH=$PWD
 BASE="systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 -p OOMPolicy=continue nice -n 10 $(which python) stress/ray_stress.py --deadline-s 240 --out out.jsonl"
 $BASE --seed 11 --ledger off --label default
 $BASE --seed 11 --ledger off --cpus 2 --label cpus2
 $BASE --seed 11 --ledger warm --warm-peaks "500:568,1000:1087,1800:1872" --label ledger
+```
+
 Raw data: `stress/results/ray_final_seeds11-18.jsonl`,
 `stress/results/ray_wrong_peaks_seeds11-18.jsonl`,
 `stress/results/mixed_eval_seeds11-18.jsonl`.
