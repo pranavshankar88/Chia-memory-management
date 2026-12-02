@@ -39,7 +39,7 @@ Raw data: `stress/results/mixed_eval_seeds11-18.jsonl` (40 runs, 9 jobs each).
 | Fixed concurrency 2 | 2 of 8 | 0.2 | 30.1 (2.5) | 2 | 2642 | 1.7 |
 | Fixed concurrency 3 | 4 of 8 | 0.9 | 28.3 (4.3) | 3 | 2794 | 8.4 |
 | Admission, default settings (adm_default) | 0 of 8 | 0.0 | 36.9 (1.5) | 3 | 1832 | 0.0 |
-| Admission, warm-started (adm_warm) | 0 of 8 | 0.0 | 32.2 (1.1) | 4 | 1921 | 0.0 |
+| Admission, warm-started, tighter margin (adm_warm) | 0 of 8 | 0.0 | 32.2 (1.1) | 4 | 1921 | 0.0 |
 
 Peak cgroup memory is the kernel's `memory.peak` for the run, which includes
 page cache, so it is an upper bound on memory in use and the baseline sits at
@@ -51,9 +51,22 @@ setting the baseline did not stall: it finished every run, paying about 4.6
 kills per run in retries. A stall with no kills at all (memory pressure stall
 near 94% for tens of minutes) was seen in an earlier, larger sweep that is not
 part of this data. Both admission variants were kill-free in all 8 runs.
-Warm-starting from known peaks made admission about 13% faster than the
-default-settings run (36.9 s to 32.2 s) and put it within about 7% of fixed 2
-and 14% of fixed 3.
+
+The two admission runs differ in more than one way. adm_warm was seeded with
+known peaks (`--warm-peaks 500:520,1000:1005,1800:1815`) and used a tighter
+margin (`--safety-factor 1.05 --headroom-mib 128`). adm_default's command was
+not recorded in the README; the label suggests the harness defaults at the
+time (safety factor 1.15, headroom 256 MiB, a 1024 MiB reservation for
+unknown peaks). adm_warm was about 13% faster (36.9 s to 32.2 s) and within
+about 7% of fixed 2 and 14% of fixed 3, but these data cannot say how much of
+the gain is the warm start and how much is the tighter margin.
+
+Admission also had the lowest peak cgroup memory, 1832 to 1921 MiB against
+2642 for fixed 2 (27 to 31% lower), 2794 for fixed 3 and 3072 for the
+baseline, which is pinned at the cap. Its maximum concurrency was similar to
+fixed 2, so a likely reason is that it avoids running the largest jobs
+together. That explanation was not checked. The peak includes page cache, so
+treat these as upper bounds.
 
 ## 3. Real ChiaFunction calls on Ray, 8 seeds
 
