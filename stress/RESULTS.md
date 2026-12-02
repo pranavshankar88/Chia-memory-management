@@ -1,0 +1,142 @@
+# Memory-aware CHIA execution: results and trade-off analysis
+
+Question: when several tool jobs (Verilator builds and simulations) share one
+node under a hard memory cap, what does it cost to run them without memory
+awareness, and what does a measured-peak ledger buy us, in kills, memory and
+latency?
+
+All numbers below come from the raw files in `stress/results/`. Every table is
+mean over seeds 11 to 18 unless stated otherwise.
+
+## 1. What was built
+
+- **Peak measurement.** `ProcessTreePeakSampler` (in `chia/cluster/memory.py`)
+  samples the RSS of the worker's whole process tree. The CHIA profiler hook
+  records it for every profiled call.
+- **Memory ledger** (`chia/cluster/memory_ledger.py`). A Ray actor keeps a
+  `PeakMemoryModel` per function. At dispatch it adds
+  `memory = 1.15 * max(EWMA, running max) + headroom` to the Ray options,
+  clamped to the largest node, so Ray's own scheduler queues tasks that do not
+  fit. It is applied on both `fn.chia_remote(...)` and
+  `fn.options(...).chia_remote(...)`. It does nothing until enabled.
+- **Stress harness.** `stress/run_stress.py` (standalone, no Ray) and
+  `stress/ray_stress.py` (real `@ChiaFunction` calls on Ray). Workload: 9
+  Verilator build-and-run jobs with memory arrays of 500, 1000 and 1800 MiB,
+  under a systemd scope with `MemoryMax=3G`, no swap. A failed attempt is
+  retried up to 3 times and counted as a kill. Ray's memory budget is set to
+  the cap minus 800 MiB for Ray's own processes.
+
+There are no LLM agents in these experiments. The jobs stand in for the tool
+calls a CHIA loop makes.
+
+## 2. Standalone harness (no Ray), 8 seeds
+
+| Policy | Runs with kills | Wall |
+|---|---|---|
+| No control (baseline) | 8 of 8 | n/a (stalls or heavy kills) |
+| Fixed concurrency 2 | 2 of 8 | 30.1 s |
+| Fixed concurrency 3 | 4 of 8 | 28.3 s |
+| Warm-started admission | 0 of 8 | 32.2 s |
+
+Unmanaged oversubscription under a hard cap can stall for tens of minutes with
+no kill at all (memory pressure stall near 94%). Admission gave zero kills at
+within about 7% of fixed 2 and 14% of fixed 3. It needs known peaks to start.
+
+## 3. Real ChiaFunction calls on Ray, 8 seeds
+
+| Arm | Kill-free runs | Mean kills | Wall, s (sd) | Peak anon MiB | Mean anon MiB |
+|---|---|---|---|---|---|
+| Ray default | 0 of 8 | 18.5 | 68.1 (12.9) | 3039 | 2413 |
+| Fixed 2 CPUs | 7 of 8 | 0.1 | 32.9 (5.0) | 2630 | 1122 |
+| Fixed 3 CPUs | 2 of 8 | 1.2 | 31.7 (7.5) | 2895 | 1412 |
+| Ledger, margin 1.15 / 256 MiB | 8 of 8 | 0.0 | 44.5 (9.2) | 2456 | 1055 |
+| Ledger, margin 1.05 / 128 MiB | 8 of 8 | 0.0 | 40.7 (8.1) | 2450 | 1145 |
+| Ledger, margin 1.0 / 0 MiB | 8 of 8 | 0.0 | 37.3 (7.0) | 2430 | 1187 |
+
+The cap is 3072 MiB. Every arm except Ray default finished all 9 jobs in every
+run. Ray default never finished all 9 in any run. Ray's own OOM monitor never
+acted: with it on or off, every failure was a kernel cgroup kill.
+
+## 4. Findings
+
+1. **Unmodified CHIA on Ray fails under a node memory cap.** It runs up to 8
+   jobs at once, averages 18.5 kills per run and sits at 3039 MiB against the
+   3072 MiB cap.
+2. **Most of the fix is limiting concurrency.** Fixed 2 CPUs is the fastest
+   safe setting here. The right number depends on the job mix: 3 CPUs was
+   kill-free in only 2 of 8 runs.
+3. **The ledger removes the remaining kills without anyone choosing a
+   concurrency.** 0 kills in all 24 ledger runs of the margin sweep, 20 to 21%
+   lower peak anonymous memory than the default arm and 7 to 8% lower than
+   fixed 2.
+4. **The price is latency, and part of it is safety margin.** Wall time was
+   44.5 s at the default margin and 37.3 s at 1.0 / 0, against 32.9 s for fixed
+   2. Only the default-margin gap to fixed 2 (about 12 s) is clearly outside
+   the run-to-run noise. The differences between the three margins, and between
+   the tightest margin and fixed 2, are about 2 sigma or less and should not be
+   read as established.
+5. **Cold start works with a probe.** One serial job per size class gave the
+   ledger its history, and cold matched warm in an earlier run (42.3 s against
+   41.8 s, 0 kills in 8 of 8). Without a probe all jobs are submitted before
+   any peak is known and nothing is constrained.
+
+## 5. Robustness to wrong warm-start peaks (earlier session, 8 seeds)
+
+Seeds were scaled from the measured peaks. Because the reservation also adds
+15% and 256 MiB, the effective reservation relative to the true peak is:
+
+| Seed scale | 500 class | 1000 class | 1800 class | Kill-free | Mean kills | Wall, s | Max concurrency |
+|---|---|---|---|---|---|---|---|
+| 30% | 80% | 58% | 48% | 0 of 8 | 1.6 | 32.2 | 4 |
+| 50% | 103% | 81% | 71% | 5 of 8 | 0.4 | 31.3 | 3 |
+| 70% | 126% | 104% | 94% | 8 of 8 | 0.0 | 33.7 | 3 |
+| 130% | n/a | n/a | n/a | 8 of 8 | 0.0 | 40.4 | 2 |
+
+All jobs finished in every run. Even at 30% seeds the ledger averaged 1.6 kills
+per run, against 18.5 unmanaged. The 70% arm was a mild test, since only the
+largest class was under-reserved, and by about 6%. These wall times come from a
+different session than section 3 and are not directly comparable (the same
+default-margin ledger arm moved from 41.8 s to 44.5 s between sessions).
+
+## 6. Known weaknesses
+
+- **Estimates never go down.** `PeakMemoryModel.predict` uses the larger of the
+  EWMA and the running maximum, and the maximum is never reduced. Seeds 30%
+  too high stayed exactly at 1.15 times the seed. One spike, or one bad warm
+  start, inflates reservations for the rest of the run. A maximum over the
+  last N observations would fix this.
+- **Reservations are fixed at submit time.** Within a batch submitted together
+  the ledger cannot correct itself. Only retried jobs get a fresh prediction.
+  Asking the ledger when a task starts, not when it is submitted, would fix it.
+- **Failed attempts are not recorded**, so the ledger learns only from
+  successes.
+- **The key is the function name.** A function whose footprint varies with its
+  input needs a finer key.
+- **Peak anonymous memory is sampled every 0.2 s**, so it is a lower bound,
+  and it includes Ray's own processes.
+
+## 7. Limitations
+
+One machine, one cap (3 GB), 9 synthetic jobs in 3 sizes, jobs of roughly 5 to
+15 seconds so a kill is cheap, accurate warm peaks from a single calibration
+run, and no LLM calls. The result does not yet show how the ledger behaves in a
+full agentic loop. `examples/riscv_extensions/multi_loop.py` fans out up to 4
+pipelines at once and is the natural next target, but it needs Chipyard.
+
+## 8. When would the ledger win on time?
+
+The ledger costs about 4 to 12 s per batch over fixed 2 and avoids about 0.1
+kills per run. It therefore breaks even on time only if one kill wastes roughly
+40 to 120 s. That is an estimate, not a measurement. Real builds run for
+minutes, so a kill is likely far more expensive than here, but this has not
+been tested with long jobs.
+
+## 9. Reproduce
+export PYTHONPATH=$PWD
+BASE="systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 -p OOMPolicy=continue nice -n 10 $(which python) stress/ray_stress.py --deadline-s 240 --out out.jsonl"
+$BASE --seed 11 --ledger off --label default
+$BASE --seed 11 --ledger off --cpus 2 --label cpus2
+$BASE --seed 11 --ledger warm --warm-peaks "500:568,1000:1087,1800:1872" --label ledger
+Raw data: `stress/results/ray_final_seeds11-18.jsonl`,
+`stress/results/ray_wrong_peaks_seeds11-18.jsonl`,
+`stress/results/mixed_eval_seeds11-18.jsonl`.
