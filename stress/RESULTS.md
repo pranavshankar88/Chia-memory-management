@@ -33,13 +33,18 @@ calls a CHIA loop makes.
 
 Raw data: `stress/results/mixed_eval_seeds11-18.jsonl` (40 runs, 9 jobs each).
 
-| Policy (label) | Runs with kills | Mean kills | Wall, s (sd) | Max concurrency |
-|---|---|---|---|---|
-| No control (baseline) | 8 of 8 | 4.6 | 37.6 (4.2) | 9 |
-| Fixed concurrency 2 | 2 of 8 | 0.2 | 30.1 (2.5) | 2 |
-| Fixed concurrency 3 | 4 of 8 | 0.9 | 28.3 (4.3) | 3 |
-| Admission, default settings (adm_default) | 0 of 8 | 0.0 | 36.9 (1.5) | 3 |
-| Admission, warm-started (adm_warm) | 0 of 8 | 0.0 | 32.2 (1.1) | 4 |
+| Policy (label) | Runs with kills | Mean kills | Wall, s (sd) | Max concurrency | Mean peak cgroup MiB | Mean wasted s |
+|---|---|---|---|---|---|---|
+| No control (baseline) | 8 of 8 | 4.6 | 37.6 (4.2) | 9 | 3072 | 91.0 |
+| Fixed concurrency 2 | 2 of 8 | 0.2 | 30.1 (2.5) | 2 | 2642 | 1.7 |
+| Fixed concurrency 3 | 4 of 8 | 0.9 | 28.3 (4.3) | 3 | 2794 | 8.4 |
+| Admission, default settings (adm_default) | 0 of 8 | 0.0 | 36.9 (1.5) | 3 | 1832 | 0.0 |
+| Admission, warm-started (adm_warm) | 0 of 8 | 0.0 | 32.2 (1.1) | 4 | 1921 | 0.0 |
+
+Peak cgroup memory is the kernel's `memory.peak` for the run, which includes
+page cache, so it is an upper bound on memory in use and the baseline sits at
+the 3072 MiB cap. Baseline, fixed 2 and fixed 3 were allowed 3 retries per
+job. Both admission runs were allowed none and still finished every job.
 
 All jobs finished in every run and no run hit the deadline. In this 9-job
 setting the baseline did not stall: it finished every run, paying about 4.6
