@@ -180,7 +180,7 @@ Paired by seed over the 7 seeds where both arms finished: ledger wall time +4.8 
 
 What this shows.
 - Time: fixed 2 CPUs is faster at REP=4. At REP=8 the two are indistinguishable. Wasted work per kill under fixed 2 CPUs is about 31 s at REP=4 and about 38 s at REP=8. On this workload, wall-time break-even lies between these two job lengths. Two job lengths are not enough to give a curve.
-- Safety and predictability: the ledger arms had no stalls, and one kill in the 16 ledger runs at REP=8 and none at REP=4. Fixed 2 CPUs peaked at 3032 MiB against a 3072 MiB cap, versus 2524 MiB for the ledger. Wall-time spread across seeds at REP=8 was 7 s for the ledger and 25 s for fixed 2 CPUs.
+- Safety and predictability: the ledger arms had no stalls, and one kill in the 8 ledger runs at REP=8 and none in the 16 at REP=4. Fixed 2 CPUs peaked at 3032 MiB against a 3072 MiB cap, versus 2524 MiB for the ledger. Wall-time spread across seeds at REP=8 was 7 s for the ledger and 25 s for fixed 2 CPUs.
 - Stalls: cpus2 seed 11 stalled at REP=6 (the calibration run, stopped by hand after about 85 minutes: cgroup at its limit, no OOM kill, memory pressure about 98%) and again at REP=8 (stopped by the watchdog). It did not stall at REP=4. Both are the same seed, so this is one reproducible job ordering, not two independent events and not a rate.
 
 Caveats.
