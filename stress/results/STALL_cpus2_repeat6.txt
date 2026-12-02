@@ -1,0 +1,4 @@
+cpus2 (fixed 2 CPUs), --repeat 6, seed 11, 3G cgroup cap, no ledger.
+Observed: memory.current = max, oom_kill = 0, memory PSI full ~98%, about 85 min, no result written.
+Running jobs held 1651 MiB (1800-class) and 890 MiB (1000-class) next to Ray's own memory.
+Single observation. The in-driver deadline cannot fire when the driver is starved.

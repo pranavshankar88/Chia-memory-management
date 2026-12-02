@@ -81,7 +81,7 @@ class AnonSampler:
 
 
 # ---- the job (runs inside the Ray worker) -----------------------------------
-def _run_job(mem_mib, make_jobs):
+def _run_job(mem_mib, make_jobs, repeat=1):
     import subprocess
     from pathlib import Path
     sys.path.insert(0, HERE)
@@ -91,20 +91,23 @@ def _run_job(mem_mib, make_jobs):
     except OSError:
         pass
     t0 = time.time()
-    wd = Path(tempfile.mkdtemp(prefix="rstress_"))   # design.py wants a Path
     rc, step = 0, "build"
-    try:
-        files = design.write_design(wd, mem_mib)
-        if not files:
-            files = sorted(f for f in os.listdir(wd) if f.endswith((".v", ".sv")))
-        for step, cmd in (("build", design.build_cmd(wd, files, make_jobs=make_jobs)),
-                          ("run", design.run_cmd(wd))):
-            rc = subprocess.run(cmd, cwd=wd, shell=isinstance(cmd, str),
-                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode
-            if rc != 0:
-                break
-    finally:
-        shutil.rmtree(wd, ignore_errors=True)
+    for _rep in range(repeat):      # K build+run cycles: a late kill loses all earlier cycles
+        wd = Path(tempfile.mkdtemp(prefix="rstress_"))   # design.py wants a Path
+        try:
+            files = design.write_design(wd, mem_mib)
+            if not files:
+                files = sorted(f for f in os.listdir(wd) if f.endswith((".v", ".sv")))
+            for step, cmd in (("build", design.build_cmd(wd, files, make_jobs=make_jobs)),
+                              ("run", design.run_cmd(wd))):
+                rc = subprocess.run(cmd, cwd=wd, shell=isinstance(cmd, str),
+                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode
+                if rc != 0:
+                    break
+        finally:
+            shutil.rmtree(wd, ignore_errors=True)
+        if rc != 0:
+            break
     info = {"t0": t0, "t1": time.time(), "rc": rc, "step": step, "mem_mib": mem_mib}
     if rc != 0:
         raise RuntimeError("JOBFAIL " + json.dumps(info))
@@ -114,8 +117,8 @@ def _run_job(mem_mib, make_jobs):
 def make_job(size):
     from chia.base.ChiaFunction import ChiaFunction
 
-    def job(mem_mib, make_jobs):
-        return _run_job(mem_mib, make_jobs)
+    def job(mem_mib, make_jobs, repeat=1):
+        return _run_job(mem_mib, make_jobs, repeat)
     job.__name__ = job.__qualname__ = f"vjob_{size}"     # ledger key = size class
     return ChiaFunction(num_cpus=1, max_retries=0)(job)
 
@@ -138,6 +141,7 @@ def main():
     ap.add_argument("--mem-mib-list", default="500,1000,1800")
     ap.add_argument("--seed", type=int, default=11)
     ap.add_argument("--make-jobs", type=int, default=2)
+    ap.add_argument("--repeat", type=int, default=1, help="build+run cycles per job (longer jobs)")
     ap.add_argument("--cpus", type=int, default=8)
     ap.add_argument("--ray-memory-mib", type=int, default=0, help="0 = cgroup cap - 800")
     ap.add_argument("--headroom-mib", type=int, default=256)
@@ -195,7 +199,7 @@ def main():
     def submit(idx):
         tries[idx] += 1
         stats["attempts"] += 1
-        pending[JOB[jobs[idx]].chia_remote(jobs[idx], a.make_jobs)] = idx
+        pending[JOB[jobs[idx]].chia_remote(jobs[idx], a.make_jobs, a.repeat)] = idx
 
     def settle(ref):
         idx = pending.pop(ref)
@@ -249,7 +253,7 @@ def main():
     for _, d in sorted(ev):
         cur += d; mx = max(mx, cur)
     ledger_stats = ray.get(ledger.stats.remote()) if ledger is not None else None
-    out = dict(label=a.label or a.ledger, ledger=a.ledger, probe=a.probe, seed=a.seed,
+    out = dict(label=a.label or a.ledger, ledger=a.ledger, probe=a.probe, seed=a.seed, repeat=a.repeat,
                jobs=a.jobs, sizes=jobs, cap_mib=cap, ray_memory_mib=ray_mem,
                ray_overhead_mib=ray_overhead, ray_oom_monitor=a.ray_oom_monitor,
                completed=stats["completed"], failed=stats["failed"], attempts=stats["attempts"],
