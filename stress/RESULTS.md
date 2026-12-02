@@ -156,13 +156,42 @@ run, and no LLM calls. The result does not yet show how the ledger behaves in a
 full agentic loop. `examples/riscv_extensions/multi_loop.py` fans out up to 4
 pipelines at once and is the natural next target, but it needs Chipyard.
 
-## 8. When would the ledger win on time?
+## 8. Longer jobs: when does the ledger win on time?
 
-The ledger costs about 4 to 12 s per batch over fixed 2 and avoids about 0.1
-kills per run. It therefore breaks even on time only if one kill wastes roughly
-40 to 120 s. That is an estimate, not a measurement. Real builds run for
-minutes, so a kill is likely far more expensive than here, but this has not
-been tested with long jobs.
+Setup. Same 9-job mixes (three jobs each of the 500, 1000 and 1800 MiB classes), 3 GB cgroup cap, 8 seeds. Each job repeats its build+run cycle K times (--repeat K), so a kill late in a job loses all earlier cycles. A watchdog outside the driver (systemd RuntimeMaxSec) kills any run that writes no result and records it as stalled; stalled runs are left out of the means and of the paired comparison. The ledger arm starts warm (568/1087/1872 MiB) with safety factor 1.0 and headroom 0. Raw data: stress/results/ray_long_rep4_seeds11-18.jsonl and ray_long_rep8_seeds11-18.jsonl. Scripts: stress/long_sweep.sh and stress/agg_long.py.
+
+REP=4 (about 160 to 200 s per run), 8 seeds, no stalls:
+
+  arm               complete   kill-free   kills/run   wasted s/run   wall s   peak anon MiB
+  cpus2             8/8        1/8         1.0         30.6           164.5    2930
+  cpus3             4/8        0/8         4.6         102.2          153.3    3029
+  ledger 1.15/256   8/8        8/8         0.0         0.0            204.3    2512
+  ledger 1.0/0      8/8        8/8         0.0         0.0            185.1    2515
+
+The cpus3 wall time is not comparable: half its runs did not finish all 9 jobs. Paired by seed against cpus2, the ledger costs +39.8 +/- 15.7 s (default margin, about 2.5 standard errors) and +20.7 +/- 15.0 s (tight margin, within noise).
+
+REP=8 (about 280 s per run), 8 seeds, two arms:
+
+  arm            stalled   complete   kill-free   kills/run   wasted s/run   wall s (sd)   peak anon MiB
+  cpus2          1/8       7/7        0/7         2.0         76.1           278.8 (24.8)  3032
+  ledger 1.0/0   0/8       8/8        7/8         0.1         3.8            285.7 (7.0)   2524
+
+Paired by seed over the 7 seeds where both arms finished: ledger wall time +4.8 +/- 10.0 s (no measurable difference), wasted work saved 71.8 s per run.
+
+What this shows.
+- Time: fixed 2 CPUs is faster at REP=4. At REP=8 the two are indistinguishable. Wasted work per kill under fixed 2 CPUs is about 31 s at REP=4 and about 38 s at REP=8. On this workload, wall-time break-even lies between these two job lengths. Two job lengths are not enough to give a curve.
+- Safety and predictability: the ledger arms had no stalls, and one kill in the 16 ledger runs at REP=8 and none at REP=4. Fixed 2 CPUs peaked at 3032 MiB against a 3072 MiB cap, versus 2524 MiB for the ledger. Wall-time spread across seeds at REP=8 was 7 s for the ledger and 25 s for fixed 2 CPUs.
+- Stalls: cpus2 seed 11 stalled at REP=6 (the calibration run, stopped by hand after about 85 minutes: cgroup at its limit, no OOM kill, memory pressure about 98%) and again at REP=8 (stopped by the watchdog). It did not stall at REP=4. Both are the same seed, so this is one reproducible job ordering, not two independent events and not a rate.
+
+Caveats.
+- The paired wall comparison is conservative toward fixed 2 CPUs: its stalled run is excluded, and a stalled run is far slower than any completed one.
+- The ledger arm was warm-started with accurate peaks, which is its best case. Cold start and wrong peaks are covered in sections 3 and 5.
+- The tight margin leaves no slack, and one REP=8 ledger run did lose one attempt. Zero kills is not claimed for it.
+- Fixed 3 CPUs and the default-margin ledger were not run at REP=8. The two-arm REP=8 sweep was made from stress/long_sweep.sh by deleting the cpus3 and ledger_1.15_256 lines.
+- The cause of the ledger's REP=4 time penalty is not explained. One guess, that reservations for 1800 MiB jobs are clamped to the whole node, is not supported: the tight-margin arm ran 3 jobs at once.
+- One synthetic workload, 3 GB cap, 8 seeds, so wall-time differences under about 20 s should not be treated as established.
+
+Bottom line. The ledger's value on this workload is safety and predictability. On time it is behind for short jobs and about level at REP=8.
 
 ## 9. Reproduce
 
