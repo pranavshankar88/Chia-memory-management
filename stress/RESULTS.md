@@ -151,7 +151,7 @@ default-margin ledger arm moved from 41.8 s to 44.5 s between sessions).
 ## 7. Limitations
 
 One machine, one cap (3 GB), 9 synthetic jobs in 3 sizes, jobs of roughly 5 to
-15 seconds so a kill is cheap, accurate warm peaks from a single calibration
+15 seconds so a kill is cheap (section 8 repeats each job 4 or 8 times to test longer ones), accurate warm peaks from a single calibration
 run, and no LLM calls. The result does not yet show how the ledger behaves in a
 full agentic loop. `examples/riscv_extensions/multi_loop.py` fans out up to 4
 pipelines at once and is the natural next target, but it needs Chipyard.
@@ -206,3 +206,16 @@ $BASE --seed 11 --ledger warm --warm-peaks "500:568,1000:1087,1800:1872" --label
 Raw data: `stress/results/ray_final_seeds11-18.jsonl`,
 `stress/results/ray_wrong_peaks_seeds11-18.jsonl`,
 `stress/results/mixed_eval_seeds11-18.jsonl`.
+
+Longer jobs (section 8). These need systemd user scopes: the script enforces a hard per-run watchdog with RuntimeMaxSec, and records a run with no result as stalled.
+
+```
+REP=4 bash stress/long_sweep.sh                       # 4 arms x 8 seeds, about 1.5 hours
+python stress/agg_long.py stress_ray_long.jsonl
+
+sed -e '/run_arm \$s cpus3/d' -e '/run_arm \$s ledger_1.15_256/d' stress/long_sweep.sh > /tmp/long_sweep2.sh
+REP=8 WD=1200 OUT=stress_ray_long8.jsonl PROGRESS=stress_ray_long8.progress bash /tmp/long_sweep2.sh   # 2 arms, about 2 hours
+python stress/agg_long.py stress_ray_long8.jsonl
+```
+
+Raw data: stress/results/ray_long_rep4_seeds11-18.jsonl, stress/results/ray_long_rep8_seeds11-18.jsonl, the two .progress files beside them, and stress/results/STALL_cpus2_repeat6.txt (the REP=6 stall).
