@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import ray
+from chia.cluster.memory_ledger import remote_with_memory as _ledger_remote
 import functools
 import logging
 from typing import (
@@ -206,9 +207,9 @@ class ChiaFunction:
                 call_id = profiler.next_call_id()
                 dispatch_meta = profiler.prepare_dispatch(
                     options_dict, args, kwargs, display_name=display_name)
-                ref = wrapper._chia_remote_func.remote(func, call_id, dispatch_meta, bypass_state, hooks, *args, **kwargs)
+                ref = _ledger_remote(wrapper._chia_remote_func, func.__qualname__, options_dict, lambda _x: ray.remote(_chia_trampoline_profiled if use_profiled else _chia_trampoline).options(**{"name": func.__qualname__, **options_dict, **_x})).remote(func, call_id, dispatch_meta, bypass_state, hooks, *args, **kwargs)
             else:
-                ref = wrapper._chia_remote_func.remote(func, bypass_state, hooks, *args, **kwargs)
+                ref = _ledger_remote(wrapper._chia_remote_func, func.__qualname__, options_dict, lambda _x: ray.remote(_chia_trampoline_profiled if use_profiled else _chia_trampoline).options(**{"name": func.__qualname__, **options_dict, **_x})).remote(func, bypass_state, hooks, *args, **kwargs)
             return _maybe_wrap_cache(ref, func.__name__, cache_tag)
 
         @functools.wraps(func)
@@ -252,6 +253,8 @@ class ChiaFunction:
                     trampoline = _chia_trampoline_profiled if use_profiled else _chia_trampoline
                     remote = ray.remote(trampoline)
                     opts = {"name": func.__qualname__, **merged}
+                    from chia.cluster.memory_ledger import with_memory_option
+                    opts = with_memory_option(func.__qualname__, opts)
                     remote = remote.options(**opts)
                     bypass_state = _get_bypass_state()
                     if use_profiled:
@@ -458,6 +461,8 @@ def _chia_trampoline_profiled(func, call_id, dispatch_meta, _chia_bypass_state_,
             with ProcessTreePeakSampler() as _chia_mem_sampler:
                 result = func(*args, **kwargs)
             memory_after = read_memory_snapshot()
+            from chia.cluster.memory_ledger import record_peak
+            record_peak(func.__qualname__, _chia_mem_sampler.peak_rss_bytes)
             profiler.add_info({
                 "memory_before": memory_before.to_dict(),
                 "memory_after": memory_after.to_dict(),
