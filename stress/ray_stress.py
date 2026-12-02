@@ -52,6 +52,34 @@ def cg_full_stall_us():
     return 0
 
 
+class AnonSampler:
+    """Peak/mean anonymous memory of this cgroup (excludes reclaimable page cache)."""
+    def __init__(self, interval=0.2):
+        import threading
+        self.interval, self.peak, self.total, self.n = interval, 0, 0, 0
+        self._stop = threading.Event()
+        self._t = threading.Thread(target=self._run, daemon=True)
+
+    def _anon(self):
+        for line in _read("memory.stat").splitlines():
+            if line.startswith("anon "):
+                return int(line.split()[1])
+        return 0
+
+    def _run(self):
+        while not self._stop.is_set():
+            a = self._anon()
+            self.peak = max(self.peak, a); self.total += a; self.n += 1
+            self._stop.wait(self.interval)
+
+    def start(self):
+        self._t.start()
+
+    def stop(self):
+        self._stop.set(); self._t.join()
+        return round(self.peak / MIB), round(self.total / max(self.n, 1) / MIB)
+
+
 # ---- the job (runs inside the Ray worker) -----------------------------------
 def _run_job(mem_mib, make_jobs):
     import subprocess
@@ -154,6 +182,8 @@ def main():
                                          headroom_mib=a.headroom_mib, warm_peaks=warm)
 
     ev0, stall0 = cg_events(), cg_full_stall_us()
+    anon = AnonSampler()
+    anon.start()
     stats = dict(attempts=0, kills=0, wasted_s=0.0, completed=0, failed=0)
     errs, spans = collections.Counter(), []
     first_err = []
@@ -213,6 +243,7 @@ def main():
     wall = (time.time() - T0) if not timed_out else a.deadline_s
 
     ev1 = cg_events()
+    anon_peak, anon_mean = anon.stop()
     ev = [(t, +1) for t0, t1 in spans for t in (t0,)] + [(t1, -1) for t0, t1 in spans]
     cur = mx = 0
     for _, d in sorted(ev):
@@ -226,6 +257,7 @@ def main():
                wall_s=round(wall, 1), max_concurrent=mx, error_types=dict(errs),
                cgroup_oom_kill_events=ev1.get("oom_kill", 0) - ev0.get("oom_kill", 0),
                memory_stall_s=round((cg_full_stall_us() - stall0) / 1e6, 1),
+               anon_peak_mib=anon_peak, anon_mean_mib=anon_mean,
                ledger_stats=ledger_stats, first_error=(first_err[0] if first_err else None))
     print(json.dumps(out))
     if a.out:
