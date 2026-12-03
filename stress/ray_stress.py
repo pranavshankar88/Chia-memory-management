@@ -148,6 +148,7 @@ def main():
     ap.add_argument("--safety-factor", type=float, default=1.15)
     ap.add_argument("--warm-peaks", default="")
     ap.add_argument("--probe", action="store_true")
+    ap.add_argument("--probe-parallel", action="store_true")
     ap.add_argument("--retries", type=int, default=3)
     ap.add_argument("--deadline-s", type=float, default=300)
     ap.add_argument("--ray-oom-monitor", choices=["on", "off"], default="on")
@@ -224,15 +225,22 @@ def main():
             return False
 
     todo = list(range(len(jobs)))
+    probe_s = 0.0
     if a.probe:   # one job per size class, serially, so the ledger has history
         for s in sorted(set(jobs)):
             idx = next(i for i in todo if jobs[i] == s)
             todo.remove(idx)
             submit(idx)
-            while pending and time.time() < deadline:
-                done, _ = ray.wait(list(pending), num_returns=1, timeout=1.0)
-                for r in done:
-                    settle(r)
+            if not a.probe_parallel:
+                while pending and time.time() < deadline:
+                    done, _ = ray.wait(list(pending), num_returns=1, timeout=1.0)
+                    for r in done:
+                        settle(r)
+        while pending and time.time() < deadline:
+            done, _ = ray.wait(list(pending), num_returns=1, timeout=1.0)
+            for r in done:
+                settle(r)
+        probe_s = time.time() - T0
     for idx in todo:
         submit(idx)
     while pending:
@@ -253,7 +261,7 @@ def main():
     for _, d in sorted(ev):
         cur += d; mx = max(mx, cur)
     ledger_stats = ray.get(ledger.stats.remote()) if ledger is not None else None
-    out = dict(label=a.label or a.ledger, ledger=a.ledger, probe=a.probe, seed=a.seed, repeat=a.repeat,
+    out = dict(probe_s=round(probe_s, 1), label=a.label or a.ledger, ledger=a.ledger, probe=a.probe, seed=a.seed, repeat=a.repeat,
                jobs=a.jobs, sizes=jobs, cap_mib=cap, ray_memory_mib=ray_mem,
                ray_overhead_mib=ray_overhead, ray_oom_monitor=a.ray_oom_monitor,
                completed=stats["completed"], failed=stats["failed"], attempts=stats["attempts"],

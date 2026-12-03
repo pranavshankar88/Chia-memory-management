@@ -297,3 +297,32 @@ What this shows.
 Caveats.
 - One small model, one GPU, eager mode, 2 repetitions, 6 sequential prefix requests. Latencies are relative only.
 - The raw-versus-compacted CHIA prompt comparison in kv_profile.py was skipped, because the chia package is not importable on the GB10. Pranav's earlier vLLM benchmark (a GTX 1650 with vLLM 0.6.6) reports about 92% fewer prompt tokens after compaction, from 1226 tokens, but its KV-cache metrics were not captured and its numbers are not comparable. The KV saving from compaction is therefore by the formula above, not measured.
+
+## 12. Cold start (ledger with no prior history)
+
+Question. The ledger arms in sections 8 and 10 were given accurate peaks as warm history. What does it cost when the ledger starts cold and learns from a probe?
+
+Setup. Same workload, caps (4, 5, 6 GB) and cgroup method as section 10, seeds 11 to 14. The ledger runs in cold mode with --probe: one job per size class runs first so the ledger has history, margins 1.15 and 256 MiB. Two probe modes were compared. Serial (the original): the three probe jobs run one after another. Parallel (--probe-parallel, added for this test): the three probe jobs are submitted together. The record field probe_s is the time from the start of the run until the probe finishes; it is included in wall_s. Arms were interleaved per seed (best fixed setting, cold serial, cold parallel), so all three saw the same machine state. The fixed setting is the best kill-free one from section 10: 2 CPUs at 4 GB, 3 CPUs at 5 and 6 GB. Script: stress/probe_sweep.sh. Data: stress/results/ray_probe_seeds11-14.jsonl. Aggregation: stress/agg_caps.py.
+
+Mean wall time in seconds, 4 seeds per cell (difference to fixed, paired, as printed by agg_caps.py):
+
+  cap    fixed   cold serial probe              cold parallel probe
+  4 GB   34.4    38.1  (+3.7 +/- 6.9,  1.11x)   32.1  (-2.4 +/- 5.7,  0.93x)
+  5 GB   26.1    35.0  (+8.9 +/- 1.0,  1.34x)   29.9  (+3.8 +/- 1.0,  1.15x)
+  6 GB   28.5    33.0  (+4.5 +/- 1.9,  1.16x)   26.9  (-1.6 +/- 2.9,  0.94x)
+
+Probe time, mean seconds: serial 15.8 (4 GB), 14.3 (5 GB), 15.8 (6 GB); parallel 8.7, 9.2, 9.4.
+
+All 24 cold runs and all 12 fixed runs were kill-free.
+
+What this shows.
+- A cold ledger costs roughly the probe. The serial probe takes about 14 to 16 s of a 33 to 38 s run, and the cold serial wall time is 4 to 9 s above the best fixed setting (1.11x to 1.34x).
+- Running the probe jobs together cut the probe to about 9 s. Against the best fixed setting the cold parallel arm was within the pre-set 10% criterion at 4 GB (0.93x) and 6 GB (0.94x) and outside it at 5 GB (1.15x). The serial probe met the criterion at none of the three caps.
+- The probe is a one-off cost for a new function. On longer jobs it is a smaller share of the run (section 8).
+
+Earlier cold sweep (not reproduced). A first cold sweep (48 runs, stress/results/ray_cold_firstrun_seeds11-18.jsonl) gave cold wall times of 1.85x to 2.5x the best fixed setting (for example 93 s against 38 s at 4 GB), and one run with a job kill (cap 6 GB, margin 1.0/0, a build-step failure that wasted 12.6 s). In that sweep the fixed arms came from an earlier session and were not interleaved. The probe does not explain the gap, because probe_s is only 14 to 16 s here. The cause is unknown. It was not tested; machine state at that time is a possibility, nothing more. Those numbers are kept as data and are not used as the cold-start result.
+
+Caveats.
+- 4 seeds per cell. The cap-4 fixed arm has a standard deviation of 9.4 s, so the cap-4 differences are within noise.
+- Short jobs (probe_s divided by 3 is about 5 s per job), so the probe is a large share of the run. Parallel probing relies on the ledger's default reservation for a function it has not seen; 12 runs had no kills, which does not show it is safe for other job mixes.
+- The best fixed setting is chosen after the fact (as in section 10), which favours fixed.
