@@ -266,3 +266,34 @@ Caveats.
 - The ledger arms had warm, accurate peaks. Jobs are short (runs of 30 to 45 s), so a kill costs little. 8 seeds, one synthetic workload.
 - At 6 GB every fixed setting is safe, so the ledger only costs time there.
 - The supported claim is that the ledger needs no hand-tuned concurrency across memory budgets. It does not show the ledger is faster.
+
+## 11. KV-cache profile (vLLM on a GB10)
+
+Question. How much KV cache do concurrent requests hold, and what does prefix reuse save?
+
+Setup. vLLM 0.11.0 on an NVIDIA GB10, model Qwen2.5-0.5B-Instruct, --gpu-memory-utilization 0.1, --max-model-len 16384, eager mode (--enforce-eager). torch.compile fails at startup on this machine, because a Triton check rejects CUDA 13.0, so the server ran uncompiled and absolute latencies are slower than a tuned server. The shared environment had transformers 5.23, which this vLLM could not use, so an older transformers (4.57.6, with tokenizers 0.22.2 and huggingface-hub 0.36.2) was installed in a separate folder used only for this server. KV capacity was 752,576 tokens with prefix caching off and 756,480 with it on, about 8.6 GiB at 12 KiB per token (24 layers, 2 KV heads, head dim 64, 16-bit; computed from the model config, not measured). Metrics were polled every 50 ms while requests ran. Each batch: N concurrent requests with distinct (salted) prompts, 128 generated tokens each, 2 repetitions. Script: stress/kv_profile.py. Raw data and logs: stress/results/kv_gb10_prefix_off.json, kv_gb10_prefix_on.json, kv_off.log, kv_on.log.
+
+Peak KV usage (% of capacity) / mean latency (ms), prefix caching off, first repetition:
+
+  prompt tokens   1 request      8 requests     32 requests    64 requests
+  494             0.08 / 911     0.66 / 1005    2.65 / 1615    5.26 / 2472
+  1798            0.26 / 944     2.05 / 1306    8.12 / 2619    16.19 / 4682
+  5278            0.72 / 1051    5.74 / 2022    22.84 / 6528   35.25 / 16059
+
+Prefix reuse: a 2,642-token shared prefix, requests one after another, 16 generated tokens (latency in ms):
+
+  request          0      1      2      3       4      5
+  caching off      82.6   76.6   75.9   112.4   76.3   76.5
+  caching on       82.9   33.1   34.9   71.8    30.3   29.5
+
+With caching on, request 0 reused 0 of 2,642 tokens and requests 1 to 5 each reused 2,624 (99.3%).
+
+What this shows.
+- Peak KV usage is the number of tokens held: (prompt + 128 generated) x concurrent requests, divided by capacity. Measured peaks match this to within about 1% where every request runs at once (8 requests of 1798 tokens: 15.4k tokens by formula, 15.4k measured).
+- Memory is not the limit for this model on this machine. The heaviest case (64 requests of 5278 tokens) used 35% of the cache, about 3 GiB, yet only 50 of the 64 requests ran at once and mean latency rose from 1.05 s to 16 s. Here throughput is limited by scheduling and prefill compute, not by KV capacity. A larger model, a longer context or a smaller cache would reach the capacity limit by the same arithmetic. That was not tested.
+- Prefix caching on: requests sharing the prefix reused 99.3% of it and took a median of 33 ms against 76 ms with caching off, about 2.3 times faster. This is 5 requests per case in one run, and each case has one slow outlier (request 3).
+- With no sharing (salted prompts), prefix caching changes nothing measurable: peak KV and latency in the scale runs are within about 7% between the two servers.
+
+Caveats.
+- One small model, one GPU, eager mode, 2 repetitions, 6 sequential prefix requests. Latencies are relative only.
+- The raw-versus-compacted CHIA prompt comparison in kv_profile.py was skipped, because the chia package is not importable on the GB10. Pranav's earlier vLLM benchmark (a GTX 1650 with vLLM 0.6.6) reports about 92% fewer prompt tokens after compaction, from 1226 tokens, but its KV-cache metrics were not captured and its numbers are not comparable. The KV saving from compaction is therefore by the formula above, not measured.

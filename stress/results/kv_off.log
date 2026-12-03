@@ -1,0 +1,38 @@
+model Qwen/Qwen2.5-0.5B-Instruct  usage metric vllm:kv_cache_usage_perc  KV capacity tokens 752576
+
+== scale: prompt length x concurrency ==
+L=  2000 n=  1 rep=0 ptok=494 peakKV=0.0008291697671946041 run=1.0 wait=0.0 lat=911ms tok/s=140 err=0
+L=  2000 n=  1 rep=1 ptok=494 peakKV=0.0008291697671946041 run=1.0 wait=0.0 lat=907ms tok/s=141 err=0
+L=  2000 n=  8 rep=0 ptok=494 peakKV=0.006633358137557166 run=8.0 wait=0.0 lat=1005ms tok/s=1010 err=0
+L=  2000 n=  8 rep=1 ptok=494 peakKV=0.006633358137557166 run=8.0 wait=2.0 lat=988ms tok/s=1030 err=0
+L=  2000 n= 32 rep=0 ptok=495.6875 peakKV=0.026533432550228553 run=32.0 wait=26.0 lat=1615ms tok/s=2478 err=0
+L=  2000 n= 32 rep=1 ptok=495.6875 peakKV=0.026299564154353194 run=32.0 wait=22.0 lat=1603ms tok/s=2498 err=0
+L=  2000 n= 64 rep=0 ptok=495.84375 peakKV=0.05257786754544491 run=64.0 wait=54.0 lat=2472ms tok/s=3210 err=0
+L=  2000 n= 64 rep=1 ptok=495.84375 peakKV=0.05236525991283092 run=64.0 wait=40.0 lat=2341ms tok/s=3370 err=0
+L=  8000 n=  1 rep=0 ptok=1798 peakKV=0.002572552354629498 run=1.0 wait=0.0 lat=944ms tok/s=135 err=0
+L=  8000 n=  1 rep=1 ptok=1798 peakKV=0.002572552354629498 run=1.0 wait=0.0 lat=938ms tok/s=136 err=0
+L=  8000 n=  8 rep=0 ptok=1798 peakKV=0.02045285425746779 run=8.0 wait=4.0 lat=1306ms tok/s=768 err=0
+L=  8000 n=  8 rep=1 ptok=1798 peakKV=0.020410332730945058 run=8.0 wait=4.0 lat=1262ms tok/s=793 err=0
+L=  8000 n= 32 rep=0 ptok=1799.6875 peakKV=0.08121611565855213 run=32.0 wait=28.0 lat=2619ms tok/s=1492 err=0
+L=  8000 n= 32 rep=1 ptok=1799.6875 peakKV=0.08132241947485919 run=32.0 wait=28.0 lat=2627ms tok/s=1488 err=0
+L=  8000 n= 64 rep=0 ptok=1799.84375 peakKV=0.16190071223556923 run=64.0 wait=55.0 lat=4682ms tok/s=1643 err=0
+L=  8000 n= 64 rep=1 ptok=1799.84375 peakKV=0.16190071223556923 run=64.0 wait=55.0 lat=4679ms tok/s=1644 err=0
+L= 24000 n=  1 rep=0 ptok=5278 peakKV=0.007186137982353569 run=1.0 wait=0.0 lat=1051ms tok/s=122 err=0
+L= 24000 n=  1 rep=1 ptok=5278 peakKV=0.007186137982353569 run=1.0 wait=0.0 lat=1055ms tok/s=121 err=0
+L= 24000 n=  8 rep=0 ptok=5278 peakKV=0.05742532156904434 run=8.0 wait=7.0 lat=2022ms tok/s=490 err=0
+L= 24000 n=  8 rep=1 ptok=5278 peakKV=0.05742532156904434 run=8.0 wait=7.0 lat=2028ms tok/s=488 err=0
+L= 24000 n= 32 rep=0 ptok=5279.6875 peakKV=0.22844690124375466 run=32.0 wait=29.0 lat=6528ms tok/s=589 err=0
+L= 24000 n= 32 rep=1 ptok=5279.6875 peakKV=0.22838311895397045 run=32.0 wait=30.0 lat=6532ms tok/s=589 err=0
+L= 24000 n= 64 rep=0 ptok=5279.84375 peakKV=0.3525247156372914 run=50.0 wait=60.0 lat=16059ms tok/s=461 err=0
+L= 24000 n= 64 rep=1 ptok=5279.84375 peakKV=0.3525247156372914 run=50.0 wait=60.0 lat=16155ms tok/s=458 err=0
+
+== prefix reuse: sequential requests sharing one long prefix ==
+req 0:     82.6 ms ptok=2642 cached=None hits/queries=0.0/0.0 legacy_gauge=None
+req 1:     76.6 ms ptok=2642 cached=None hits/queries=0.0/0.0 legacy_gauge=None
+req 2:     75.9 ms ptok=2642 cached=None hits/queries=0.0/0.0 legacy_gauge=None
+req 3:    112.4 ms ptok=2642 cached=None hits/queries=0.0/0.0 legacy_gauge=None
+req 4:     76.3 ms ptok=2642 cached=None hits/queries=0.0/0.0 legacy_gauge=None
+req 5:     76.5 ms ptok=2642 cached=None hits/queries=0.0/0.0 legacy_gauge=None
+compaction experiment skipped: ModuleNotFoundError("No module named 'chia'")
+
+wrote kv_gb10_prefix_off.json
