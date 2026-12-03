@@ -219,3 +219,50 @@ python stress/agg_long.py stress_ray_long8.jsonl
 ```
 
 Raw data: stress/results/ray_long_rep4_seeds11-18.jsonl, stress/results/ray_long_rep8_seeds11-18.jsonl, the two .progress files beside them, and stress/results/STALL_cpus2_repeat6.txt (the REP=6 stall).
+
+## 10. Memory-cap sweep: does the ledger adapt without tuning?
+
+Question. The best fixed concurrency depends on the memory budget. Does the ledger find a good setting at each cap without anyone choosing it? Pass criterion, set before the run: the ledger is kill-free in every run and within about 10% of the best kill-free fixed setting on wall time, at each cap.
+
+Setup. The same 9-job mix as sections 2 and 3, one build+run per job. Caps of 4, 5 and 6 GB (cgroup MemoryMax, no swap, Ray memory budget = cap minus 800 MiB), 8 seeds per cap, 6 arms per seed: fixed 2, 3, 4 and 6 CPUs, and the ledger (warm peaks 568/1087/1872 MiB) with margin 1.15/256 and 1.0/0. A 360 s watchdog outside the driver; no run stalled (144 runs). Raw data: stress/results/ray_caps_4_5_6G_seeds11-18.jsonl. Scripts: stress/cap_sweep.sh and stress/agg_caps.py.
+
+Columns: runs with no kills (of 8), mean kills per run, mean wasted work s per run, wall s (sd), mean max concurrency, mean peak anonymous MiB.
+
+  4 GB cap
+  arm              kill-free  kills  wasted  wall (sd)    conc  anon
+  fixed 2 CPUs     8/8        0.0    0.0     37.8 (5.7)   2.0   2808
+  fixed 3 CPUs     7/8        0.2    2.5     35.0 (5.4)   3.0   3376
+  fixed 4 CPUs     3/8        0.9    12.7    35.1 (5.7)   4.0   3783
+  fixed 6 CPUs     1/8        1.2    25.9    38.4 (6.7)   6.0   3986
+  ledger 1.15/256  7/8        0.1    1.2     43.2 (1.3)   2.5   2463
+  ledger 1.0/0     8/8        0.0    0.0     36.7 (2.7)   3.4   2661
+
+  5 GB cap
+  arm              kill-free  kills  wasted  wall (sd)    conc  anon
+  fixed 2 CPUs     8/8        0.0    0.0     36.9 (3.8)   2.0   2865
+  fixed 3 CPUs     8/8        0.0    0.0     30.6 (2.8)   3.0   3517
+  fixed 4 CPUs     6/8        0.2    3.2     31.5 (2.0)   4.0   4401
+  fixed 6 CPUs     7/8        0.1    2.8     29.6 (2.5)   6.0   4278
+  ledger 1.15/256  8/8        0.0    0.0     35.6 (1.9)   3.4   2781
+  ledger 1.0/0     8/8        0.0    0.0     31.9 (3.0)   4.4   3351
+
+  6 GB cap
+  arm              kill-free  kills  wasted  wall (sd)    conc  anon
+  fixed 2 CPUs     8/8        0.0    0.0     37.2 (3.0)   2.0   2640
+  fixed 3 CPUs     8/8        0.0    0.0     29.6 (1.5)   3.0   3410
+  fixed 4 CPUs     8/8        0.0    0.0     30.4 (3.8)   4.0   4033
+  fixed 6 CPUs     8/8        0.0    0.0     30.9 (3.7)   6.0   4207
+  ledger 1.15/256  8/8        0.0    0.0     32.7 (3.6)   3.8   3566
+  ledger 1.0/0     8/8        0.0    0.0     32.1 (2.9)   4.9   3698
+
+What this shows.
+- The best kill-free fixed setting changes with the cap: 2 CPUs at 4 GB, 3 CPUs at 5 and 6 GB. Settings above it paid kills at the smaller caps. At 4 GB, 4 and 6 CPUs were kill-free in only 3 and 1 of 8 runs, and 6 CPUs wasted 25.9 s of work per run on average. At 6 GB every fixed setting was kill-free.
+- Ledger 1.0/0 was kill-free in all 24 runs. Wall time against the best kill-free fixed setting, paired by seed: -1.1 +/- 2.1 s at 4 GB, +1.2 +/- 1.6 s at 5 GB, +2.5 +/- 1.1 s at 6 GB (ratios 0.97, 1.04, 1.09). Its mean maximum concurrency grew with the cap (3.4, 4.4, 4.9). The pass criterion is met, narrowly at 6 GB, where it is about 9% slower than fixed 3 CPUs and the gap is about two standard errors.
+- Ledger 1.15/256 fails the 10% criterion at every cap (ratios 1.14, 1.16, 1.11) and had one run with kills at 4 GB (7 of 8 kill-free). With accurate peaks the default margin costs 11 to 16% on time. The single kill was not investigated.
+- Peak anonymous memory for ledger 1.0/0 was 2661, 3351 and 3698 MiB, against 3986, 4278 and 4207 MiB for fixed 6 CPUs.
+
+Caveats.
+- The best kill-free fixed setting was chosen after seeing these runs. That favors the fixed baseline, because a user would not know it in advance. At 4 GB fixed 3 CPUs was kill-free in 7 of 8 runs, so the choice of 2 CPUs there rests on one run.
+- The ledger arms had warm, accurate peaks. Jobs are short (runs of 30 to 45 s), so a kill costs little. 8 seeds, one synthetic workload.
+- At 6 GB every fixed setting is safe, so the ledger only costs time there.
+- The supported claim is that the ledger needs no hand-tuned concurrency across memory budgets. It does not show the ledger is faster.
