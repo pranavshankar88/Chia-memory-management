@@ -1,0 +1,2234 @@
+{
+  "server": "vllm 0.6.6.post1",
+  "model": "/home/pranav/.cache/huggingface/models/Qwen2.5-0.5B-Instruct",
+  "repetitions": 5,
+  "metrics_sample_interval_s": 0.1,
+  "gpu_initial": {
+    "name": "NVIDIA GeForce GTX 1650",
+    "memory_used_mib": 3091,
+    "memory_total_mib": 4096,
+    "gpu_utilization_percent": 75
+  },
+  "raw": {
+    "case": "baseline_raw_prompt",
+    "message_chars": 6194,
+    "prompt_tokens": 1226,
+    "samples": [
+      {
+        "iteration": 1,
+        "elapsed_ms": 3639.366607996635,
+        "prompt_tokens": 1226,
+        "completion_tokens": 7,
+        "response": "I will preserve the interface.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 2349,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 0
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 2867,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 88
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "inflight_metrics": [
+          {
+            "timestamp": 1796139297.1186376,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139297.2223077,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139297.326154,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139297.4291553,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139297.532627,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139297.6358519,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139297.7393537,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139297.8422494,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139297.9454515,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139298.0482414,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139298.1512294,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139298.2544312,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139298.3578112,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139298.4605489,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139298.5635922,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139298.6664655,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139298.7692378,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139298.8722985,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139298.975106,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139299.0780678,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139299.18124,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139299.2842824,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139299.3873074,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139299.490946,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139299.5938184,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139299.697477,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139299.8005447,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139299.903578,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139300.0062923,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139300.1094322,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139300.2126515,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139300.3156269,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139300.419298,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.011833410173659131,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139300.5244834,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.011833410173659131,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139300.628371,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.011833410173659131,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139300.7324142,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.011833410173659131,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          }
+        ],
+        "active_sample_count": 4,
+        "cache_usage_peak_while_active": 0.011833410173659131,
+        "sampling_errors": []
+      },
+      {
+        "iteration": 2,
+        "elapsed_ms": 3252.9728500012425,
+        "prompt_tokens": 1226,
+        "completion_tokens": 7,
+        "response": "I will preserve the interface.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 2867,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 88
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3027,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 100
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "inflight_metrics": [
+          {
+            "timestamp": 1796139300.8743072,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139300.9807045,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139301.087667,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139301.194269,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139301.3005466,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139301.4065068,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139301.51287,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139301.6193306,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139301.7263887,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139301.8339126,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139301.9412823,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139302.0471034,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139302.154894,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139302.2627306,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139302.3691502,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139302.4760094,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139302.5827901,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139302.6897123,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139302.796559,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139302.9032035,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139303.0091124,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139303.1157098,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139303.2222753,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139303.3283699,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139303.434542,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139303.5411315,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139303.6473458,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139303.7542505,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.011833410173659131,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139303.8648875,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.011833410173659131,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139303.972292,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.011833410173659131,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139304.0794828,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.011833410173659131,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          }
+        ],
+        "active_sample_count": 4,
+        "cache_usage_peak_while_active": 0.011833410173659131,
+        "sampling_errors": []
+      },
+      {
+        "iteration": 3,
+        "elapsed_ms": 3223.956156998611,
+        "prompt_tokens": 1226,
+        "completion_tokens": 7,
+        "response": "I will preserve the interface.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3027,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 100
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3027,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 100
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "inflight_metrics": [
+          {
+            "timestamp": 1796139304.2392478,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139304.345442,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139304.4522076,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139304.5585542,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139304.664978,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139304.7720068,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139304.8782308,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139304.9847784,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139305.0909843,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139305.1979825,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139305.3045545,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139305.411255,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139305.5176148,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139305.6239922,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139305.7302804,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139305.8367183,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139305.943352,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139306.0506964,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139306.1574194,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139306.264345,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139306.3706536,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139306.4774418,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139306.584284,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139306.6913383,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139306.797381,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139306.9039233,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139307.0111115,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139307.119156,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.011833410173659131,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139307.226246,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.011833410173659131,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139307.335386,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.011833410173659131,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139307.4417527,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.011833410173659131,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          }
+        ],
+        "active_sample_count": 4,
+        "cache_usage_peak_while_active": 0.011833410173659131,
+        "sampling_errors": []
+      },
+      {
+        "iteration": 4,
+        "elapsed_ms": 3165.221986000688,
+        "prompt_tokens": 1226,
+        "completion_tokens": 7,
+        "response": "I will preserve the interface.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3027,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 79
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3027,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 97
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "inflight_metrics": [
+          {
+            "timestamp": 1796139307.5726774,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139307.6794882,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139307.7863758,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139307.8933084,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139308.0007422,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139308.107454,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139308.2140598,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139308.3204606,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139308.427045,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139308.5333042,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139308.6398385,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139308.7458565,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139308.8528595,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139308.9603014,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139309.0671947,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139309.1739233,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139309.2801666,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139309.3862681,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139309.4924917,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139309.5988023,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139309.7051954,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139309.8117042,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139309.9184341,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139310.0248015,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139310.1306255,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139310.237156,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139310.344148,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139310.4512131,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139310.5587482,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.011833410173659131,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139310.66499,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.011833410173659131,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          }
+        ],
+        "active_sample_count": 2,
+        "cache_usage_peak_while_active": 0.011833410173659131,
+        "sampling_errors": []
+      },
+      {
+        "iteration": 5,
+        "elapsed_ms": 3189.072181998199,
+        "prompt_tokens": 1226,
+        "completion_tokens": 7,
+        "response": "I will preserve the interface.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3027,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 97
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3027,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 100
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "inflight_metrics": [
+          {
+            "timestamp": 1796139310.8431392,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139310.9503477,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139311.0572622,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139311.1634688,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139311.269879,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139311.3765113,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139311.4829092,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139311.5893142,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139311.6958406,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139311.8025105,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139311.9092715,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139312.015542,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139312.121761,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139312.2288404,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139312.3355248,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139312.442403,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139312.5487936,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139312.656245,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139312.7630527,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139312.869328,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139312.9765036,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139313.0831997,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139313.1891916,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139313.2955449,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139313.4018786,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139313.5085738,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139313.6158538,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139313.722879,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.011833410173659131,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139313.8297403,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.011833410173659131,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139313.937177,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.011833410173659131,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          }
+        ],
+        "active_sample_count": 3,
+        "cache_usage_peak_while_active": 0.011833410173659131,
+        "sampling_errors": []
+      }
+    ],
+    "mean_latency_ms": 3294.117956599075,
+    "median_latency_ms": 3223.956156998611,
+    "p95_latency_ms": 3252.9728500012425,
+    "active_sample_count": 17,
+    "cache_usage_peak_while_active": 0.011833410173659131
+  },
+  "compacted": {
+    "case": "optimized_compacted_prompt",
+    "message_chars": 214,
+    "prompt_tokens": 101,
+    "samples": [
+      {
+        "iteration": 1,
+        "elapsed_ms": 994.4506299980276,
+        "prompt_tokens": 101,
+        "completion_tokens": 14,
+        "response": "The latest result shows timing passing at 500 MHz.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3027,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 100
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3075,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 69
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "inflight_metrics": [
+          {
+            "timestamp": 1796139314.1376348,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139314.244654,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139314.3506563,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139314.458008,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139314.5640118,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139314.6700702,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139314.7769248,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139314.8837893,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139314.990488,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139315.0972567,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0012294452128477351,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          }
+        ],
+        "active_sample_count": 7,
+        "cache_usage_peak_while_active": 0.0012294452128477351,
+        "sampling_errors": []
+      },
+      {
+        "iteration": 2,
+        "elapsed_ms": 881.8953549998696,
+        "prompt_tokens": 101,
+        "completion_tokens": 14,
+        "response": "The latest result shows timing passing at 500 MHz.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3075,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 69
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3091,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 73
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "inflight_metrics": [
+          {
+            "timestamp": 1796139315.2395303,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139315.3465595,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139315.453209,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139315.5595794,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139315.6661768,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139315.772253,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139315.87879,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139315.9856215,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139316.0915256,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0012294452128477351,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          }
+        ],
+        "active_sample_count": 6,
+        "cache_usage_peak_while_active": 0.0012294452128477351,
+        "sampling_errors": []
+      },
+      {
+        "iteration": 3,
+        "elapsed_ms": 919.388098998752,
+        "prompt_tokens": 101,
+        "completion_tokens": 14,
+        "response": "The latest result shows timing passing at 500 MHz.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3091,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 73
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3091,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 76
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "inflight_metrics": [
+          {
+            "timestamp": 1796139316.2297676,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139316.3368528,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139316.4439335,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139316.5504434,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139316.6574333,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139316.7639055,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139316.870566,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139316.9821136,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139317.09077,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          }
+        ],
+        "active_sample_count": 6,
+        "cache_usage_peak_while_active": 0.0010757645612416988,
+        "sampling_errors": []
+      },
+      {
+        "iteration": 4,
+        "elapsed_ms": 884.7017119987868,
+        "prompt_tokens": 101,
+        "completion_tokens": 14,
+        "response": "The latest result shows timing passing at 500 MHz.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3091,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 76
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3091,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 72
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "inflight_metrics": [
+          {
+            "timestamp": 1796139317.2549946,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139317.361617,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139317.4677355,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139317.5751526,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139317.6816723,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139317.788408,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139317.8947594,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139318.0024755,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139318.110021,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0012294452128477351,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          }
+        ],
+        "active_sample_count": 6,
+        "cache_usage_peak_while_active": 0.0012294452128477351,
+        "sampling_errors": []
+      },
+      {
+        "iteration": 5,
+        "elapsed_ms": 885.8513829982257,
+        "prompt_tokens": 101,
+        "completion_tokens": 14,
+        "response": "The latest result shows timing passing at 500 MHz.",
+        "gpu_before": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3091,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 72
+        },
+        "gpu_after": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 3091,
+          "memory_total_mib": 4096,
+          "gpu_utilization_percent": 75
+        },
+        "metrics_before": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "metrics_after": {
+          "vllm:gpu_cache_usage_perc": 0.0,
+          "vllm:gpu_prefix_cache_hit_rate": -1.0,
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0
+        },
+        "inflight_metrics": [
+          {
+            "timestamp": 1796139318.2416604,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139318.348439,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139318.4548242,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 0.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139318.5628238,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139318.668647,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139318.7755275,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139318.8827298,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139318.9894063,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0010757645612416988,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          },
+          {
+            "timestamp": 1796139319.0953517,
+            "metrics": {
+              "vllm:gpu_cache_usage_perc": 0.0012294452128477351,
+              "vllm:gpu_prefix_cache_hit_rate": -1.0,
+              "vllm:num_requests_running": 1.0,
+              "vllm:num_requests_waiting": 0.0
+            }
+          }
+        ],
+        "active_sample_count": 6,
+        "cache_usage_peak_while_active": 0.0012294452128477351,
+        "sampling_errors": []
+      }
+    ],
+    "mean_latency_ms": 913.2574357987323,
+    "median_latency_ms": 885.8513829982257,
+    "p95_latency_ms": 919.388098998752,
+    "active_sample_count": 31,
+    "cache_usage_peak_while_active": 0.0012294452128477351
+  },
+  "prompt_character_reduction_percent": 96.54504359057152,
+  "prompt_token_reduction_percent": 91.76182707993475
+}

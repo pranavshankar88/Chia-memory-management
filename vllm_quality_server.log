@@ -1,0 +1,235 @@
+INFO 12-02 00:56:21 api_server.py:712] vLLM API server version 0.6.6.post1
+INFO 12-02 00:56:21 api_server.py:713] args: Namespace(host='127.0.0.1', port=8000, uvicorn_log_level='info', allow_credentials=False, allowed_origins=['*'], allowed_methods=['*'], allowed_headers=['*'], api_key=None, lora_modules=None, prompt_adapters=None, chat_template=None, chat_template_content_format='auto', response_role='assistant', ssl_keyfile=None, ssl_certfile=None, ssl_ca_certs=None, ssl_cert_reqs=0, root_path=None, middleware=[], return_tokens_as_token_ids=False, disable_frontend_multiprocessing=False, enable_request_id_headers=False, enable_auto_tool_choice=False, tool_call_parser=None, tool_parser_plugin='', model='/home/pranav/.cache/huggingface/models/Qwen2.5-0.5B-Instruct', task='auto', tokenizer=None, skip_tokenizer_init=False, revision=None, code_revision=None, tokenizer_revision=None, tokenizer_mode='auto', trust_remote_code=False, allowed_local_media_path=None, download_dir=None, load_format='auto', config_format=<ConfigFormat.AUTO: 'auto'>, dtype='half', kv_cache_dtype='auto', quantization_param_path=None, max_model_len=2048, guided_decoding_backend='xgrammar', logits_processor_pattern=None, distributed_executor_backend=None, worker_use_ray=False, pipeline_parallel_size=1, tensor_parallel_size=1, max_parallel_loading_workers=None, ray_workers_use_nsight=False, block_size=None, enable_prefix_caching=True, disable_sliding_window=False, use_v2_block_manager=True, num_lookahead_slots=0, seed=0, swap_space=1.0, cpu_offload_gb=0, gpu_memory_utilization=0.9, num_gpu_blocks_override=None, max_num_batched_tokens=None, max_num_seqs=None, max_logprobs=20, disable_log_stats=False, quantization=None, rope_scaling=None, rope_theta=None, hf_overrides=None, enforce_eager=True, max_seq_len_to_capture=8192, disable_custom_all_reduce=False, tokenizer_pool_size=0, tokenizer_pool_type='ray', tokenizer_pool_extra_config=None, limit_mm_per_prompt=None, mm_processor_kwargs=None, disable_mm_preprocessor_cache=False, enable_lora=False, enable_lora_bias=False, max_loras=1, max_lora_rank=16, lora_extra_vocab_size=256, lora_dtype='auto', long_lora_scaling_factors=None, max_cpu_loras=None, fully_sharded_loras=False, enable_prompt_adapter=False, max_prompt_adapters=1, max_prompt_adapter_token=0, device='auto', num_scheduler_steps=1, multi_step_stream_outputs=True, scheduler_delay_factor=0.0, enable_chunked_prefill=None, speculative_model=None, speculative_model_quantization=None, num_speculative_tokens=None, speculative_disable_mqa_scorer=False, speculative_draft_tensor_parallel_size=None, speculative_max_model_len=None, speculative_disable_by_batch_size=None, ngram_prompt_lookup_max=None, ngram_prompt_lookup_min=None, spec_decoding_acceptance_method='rejection_sampler', typical_acceptance_sampler_posterior_threshold=None, typical_acceptance_sampler_posterior_alpha=None, disable_logprobs_during_spec_decoding=None, model_loader_extra_config=None, ignore_patterns=[], preemption_mode=None, served_model_name=None, qlora_adapter_name_or_path=None, otlp_traces_endpoint=None, collect_detailed_traces=None, disable_async_output_proc=False, scheduling_policy='fcfs', override_neuron_config=None, override_pooler_config=None, compilation_config=None, kv_transfer_config=None, worker_cls='auto', generation_config=None, disable_log_requests=True, max_log_len=None, disable_fastapi_docs=False, enable_prompt_tokens_details=False)
+INFO 12-02 00:56:21 api_server.py:199] Started engine process with PID 192316
+WARNING 12-02 00:56:21 config.py:2276] Casting torch.bfloat16 to torch.float16.
+WARNING 12-02 00:56:27 config.py:2276] Casting torch.bfloat16 to torch.float16.
+INFO 12-02 00:56:29 config.py:510] This model supports multiple tasks: {'score', 'embed', 'reward', 'classify', 'generate'}. Defaulting to 'generate'.
+WARNING 12-02 00:56:29 cuda.py:98] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+WARNING 12-02 00:56:29 config.py:642] Async output processing is not supported on the current platform type cuda.
+INFO 12-02 00:56:35 config.py:510] This model supports multiple tasks: {'generate', 'classify', 'reward', 'embed', 'score'}. Defaulting to 'generate'.
+WARNING 12-02 00:56:35 cuda.py:98] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+WARNING 12-02 00:56:35 config.py:642] Async output processing is not supported on the current platform type cuda.
+INFO 12-02 00:56:35 llm_engine.py:234] Initializing an LLM engine (v0.6.6.post1) with config: model='/home/pranav/.cache/huggingface/models/Qwen2.5-0.5B-Instruct', speculative_config=None, tokenizer='/home/pranav/.cache/huggingface/models/Qwen2.5-0.5B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto, quantization_param_path=None, device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='xgrammar'), observability_config=ObservabilityConfig(otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=/home/pranav/.cache/huggingface/models/Qwen2.5-0.5B-Instruct, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=True, chunked_prefill_enabled=False, use_async_output_proc=False, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output"],"candidate_compile_sizes":[],"compile_sizes":[],"capture_sizes":[],"max_capture_size":0}, use_cached_outputs=True, 
+WARNING 12-02 00:56:37 interface.py:236] Using 'pin_memory=False' as WSL is detected. This may slow down the performance.
+INFO 12-02 00:56:37 selector.py:217] Cannot use FlashAttention-2 backend for Volta and Turing GPUs.
+INFO 12-02 00:56:37 selector.py:129] Using XFormers backend.
+INFO 12-02 00:56:38 model_runner.py:1094] Starting to load model /home/pranav/.cache/huggingface/models/Qwen2.5-0.5B-Instruct...
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.27it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.27it/s]
+
+INFO 12-02 00:56:39 model_runner.py:1099] Loading model weights took 0.9276 GB
+INFO 12-02 00:56:44 worker.py:241] Memory profiling takes 5.38 seconds
+INFO 12-02 00:56:44 worker.py:241] the current vLLM instance can use total_gpu_memory (4.00GiB) x gpu_memory_utilization (0.90) = 3.60GiB
+INFO 12-02 00:56:44 worker.py:241] model weights take 0.93GiB; non_torch_memory takes 0.09GiB; PyTorch activation peak memory takes 1.39GiB; the rest of the memory reserved for KV Cache is 1.19GiB.
+INFO 12-02 00:56:45 gpu_executor.py:76] # GPU blocks: 6507, # CPU blocks: 5461
+INFO 12-02 00:56:45 gpu_executor.py:80] Maximum concurrency for 2048 tokens per request: 50.84x
+INFO 12-02 00:56:46 llm_engine.py:431] init engine (profile, create kv cache, warmup model) took 6.46 seconds
+INFO 12-02 00:56:46 api_server.py:640] Using supplied chat template:
+INFO 12-02 00:56:46 api_server.py:640] None
+INFO 12-02 00:56:46 launcher.py:19] Available routes are:
+INFO 12-02 00:56:46 launcher.py:27] Route: /openapi.json, Methods: HEAD, GET
+INFO 12-02 00:56:46 launcher.py:27] Route: /docs, Methods: HEAD, GET
+INFO 12-02 00:56:46 launcher.py:27] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+INFO 12-02 00:56:46 launcher.py:27] Route: /redoc, Methods: HEAD, GET
+INFO:     Started server process [192269]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:44682 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43004 - "GET /metrics HTTP/1.1" 200 OK
+INFO 12-02 00:56:56 chat_utils.py:333] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+INFO:     127.0.0.1:43032 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43040 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43056 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43072 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43088 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43092 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43098 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43112 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43114 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43130 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43146 - "GET /metrics HTTP/1.1" 200 OK
+INFO 12-02 00:56:57 metrics.py:467] Avg prompt throughput: 24.8 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 12-02 00:56:57 metrics.py:483] Prefix cache hit rate: GPU: 0.00%, CPU: 0.00%
+INFO:     127.0.0.1:43150 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43158 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43170 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43186 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43190 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43192 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43200 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43206 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43216 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43228 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43236 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43240 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43254 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43260 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43270 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43272 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43274 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43288 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43300 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43302 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43308 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43324 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43328 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43334 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43344 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43350 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43366 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43372 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43384 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43394 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43398 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43406 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38062 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38066 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38070 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38086 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38088 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38096 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38106 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38116 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38120 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38136 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38150 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38160 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38168 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38178 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38186 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38196 - "GET /metrics HTTP/1.1" 200 OK
+INFO 12-02 00:57:02 metrics.py:467] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 18.6 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.4%, CPU KV cache usage: 0.0%.
+INFO 12-02 00:57:02 metrics.py:483] Prefix cache hit rate: GPU: 0.00%, CPU: 0.00%
+INFO:     127.0.0.1:38212 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38220 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38228 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38244 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38248 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38260 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38272 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38282 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38288 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38296 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38310 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38322 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38328 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38334 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38346 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38354 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38370 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38386 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38396 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38412 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38426 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38428 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38432 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38442 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38458 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38466 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38470 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38484 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43018 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO 12-02 00:57:15 metrics.py:467] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 4.4 tokens/s, Running: 0 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.0%, CPU KV cache usage: 0.0%.
+INFO 12-02 00:57:15 metrics.py:483] Prefix cache hit rate: GPU: 0.00%, CPU: 0.00%
+INFO:     127.0.0.1:48842 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48856 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48884 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48894 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48902 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48910 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48918 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48932 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48938 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48946 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48960 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48964 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48976 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48992 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48996 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49000 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49016 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49024 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49026 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49036 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49044 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49054 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49068 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49082 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49086 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49094 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49106 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49118 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49124 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49130 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49132 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49138 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49148 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49152 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49164 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49166 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49172 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49184 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49188 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49200 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49202 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49216 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49224 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49236 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49238 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49240 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49244 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49252 - "GET /metrics HTTP/1.1" 200 OK
+INFO 12-02 00:57:20 metrics.py:467] Avg prompt throughput: 49.8 tokens/s, Avg generation throughput: 11.5 tokens/s, Running: 1 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.3%, CPU KV cache usage: 0.0%.
+INFO 12-02 00:57:20 metrics.py:483] Prefix cache hit rate: GPU: 12.90%, CPU: 0.00%
+INFO:     127.0.0.1:49256 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49262 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49278 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44804 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44812 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44826 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44834 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44842 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44848 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44852 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44864 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44866 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44870 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44872 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44884 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44892 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44894 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44900 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44904 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44906 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44910 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44922 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44938 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44950 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44960 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44976 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44992 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44994 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45004 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45016 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45032 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45034 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45040 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45050 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45060 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45072 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45076 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45078 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45088 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45096 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45098 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48858 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55762 - "GET /metrics HTTP/1.1" 200 OK
+INFO 12-02 00:57:35 metrics.py:467] Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 6.5 tokens/s, Running: 0 reqs, Swapped: 0 reqs, Pending: 0 reqs, GPU KV cache usage: 0.0%, CPU KV cache usage: 0.0%.
+INFO 12-02 00:57:35 metrics.py:483] Prefix cache hit rate: GPU: 12.90%, CPU: 0.00%
+INFO 12-02 00:57:41 launcher.py:57] Shutting down FastAPI HTTP server.
+[rank0]:[W1202 00:57:42.340614290 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.

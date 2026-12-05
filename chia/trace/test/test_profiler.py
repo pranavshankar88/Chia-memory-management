@@ -471,6 +471,25 @@ class TestProfilerWithRay(unittest.TestCase):
         self.assertNotEqual(complete["worker_ip"], "unknown")
         self.assertIsNotNone(complete["worker_id"])
         self.assertGreaterEqual(complete["exec_time_s"], 0.05)
+        extra = complete["extra"]
+        self.assertIn("memory_before", extra)
+        self.assertIn("memory_after", extra)
+        self.assertGreater(extra["worker_rss_before_bytes"], 0)
+        self.assertGreater(extra["worker_rss_after_bytes"], 0)
+        self.assertEqual(
+            extra["worker_rss_peak_sampled_bytes"],
+            max(
+                extra["worker_rss_before_bytes"],
+                extra["worker_rss_after_bytes"],
+            ),
+        )
+        self.assertGreaterEqual(extra["memory_sample_count"], 2)
+        self.assertGreater(extra["worker_rss_peak_continuous_bytes"], 0)
+        self.assertGreaterEqual(
+            extra["worker_rss_peak_continuous_bytes"],
+            extra["worker_rss_before_bytes"],
+        )
+        self.assertGreater(extra["node_memory_peak_continuous_bytes"], 0)
 
     def test_get_unwraps_transparently(self):
         """get() returns the plain value, not a _ProfiledResult."""

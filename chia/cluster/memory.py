@@ -46,6 +46,88 @@ class MemorySnapshot:
         return self.kv_cache_used_bytes / self.kv_cache_capacity_bytes
 
 
+class MemorySampler:
+    """Sample process RSS and host memory while a profiled task is running."""
+
+    def __init__(self, *, interval_seconds: float = 0.02):
+        if interval_seconds <= 0:
+            raise ValueError("interval_seconds must be positive")
+        self.interval_seconds = interval_seconds
+        self._stop = threading.Event()
+        self._lock = threading.Lock()
+        self._thread: threading.Thread | None = None
+        self._error: Exception | None = None
+        self._sample_count = 0
+        self._worker_rss_peak_bytes = 0
+        self._worker_rss_peak_timestamp = 0.0
+        self._node_memory_peak_bytes = 0
+        self._node_memory_peak_timestamp = 0.0
+
+    def _sample(self) -> None:
+        timestamp = time.time()
+        worker_rss = read_process_rss_bytes()
+        node_memory_used = read_memory_snapshot().used_bytes
+        with self._lock:
+            self._sample_count += 1
+            if worker_rss > self._worker_rss_peak_bytes:
+                self._worker_rss_peak_bytes = worker_rss
+                self._worker_rss_peak_timestamp = timestamp
+            if node_memory_used > self._node_memory_peak_bytes:
+                self._node_memory_peak_bytes = node_memory_used
+                self._node_memory_peak_timestamp = timestamp
+
+    def _sample_loop(self) -> None:
+        while not self._stop.wait(self.interval_seconds):
+            try:
+                self._sample()
+            except Exception as exc:
+                with self._lock:
+                    self._error = exc
+                self._stop.set()
+                return
+
+    def start(self) -> None:
+        if self._thread is not None:
+            raise RuntimeError("memory sampler has already been started")
+        self._sample()
+        self._thread = threading.Thread(
+            target=self._sample_loop,
+            name="chia-memory-sampler",
+            daemon=True,
+        )
+        self._thread.start()
+
+    def stop(self) -> dict[str, int | float]:
+        if self._thread is None:
+            raise RuntimeError("memory sampler has not been started")
+        self._stop.set()
+        self._thread.join()
+        if self._error is not None:
+            raise RuntimeError("continuous memory sampling failed") from self._error
+        self._sample()
+        with self._lock:
+            if self._error is not None:
+                raise RuntimeError(
+                    "continuous memory sampling failed"
+                ) from self._error
+            return {
+                "memory_sample_count": self._sample_count,
+                "memory_sampling_interval_seconds": self.interval_seconds,
+                "worker_rss_peak_continuous_bytes": (
+                    self._worker_rss_peak_bytes
+                ),
+                "worker_rss_peak_continuous_timestamp": (
+                    self._worker_rss_peak_timestamp
+                ),
+                "node_memory_peak_continuous_bytes": (
+                    self._node_memory_peak_bytes
+                ),
+                "node_memory_peak_continuous_timestamp": (
+                    self._node_memory_peak_timestamp
+                ),
+            }
+
+
 def read_memory_snapshot(
     *,
     kv_cache_used_bytes: int | None = None,
@@ -83,6 +165,21 @@ def read_memory_snapshot(
         kv_cache_used_bytes=kv_cache_used_bytes,
         kv_cache_capacity_bytes=kv_cache_capacity_bytes,
     )
+
+
+def read_process_rss_bytes() -> int:
+    """Read the current process's resident set size from Linux procfs."""
+
+    try:
+        with open("/proc/self/status", encoding="ascii") as status:
+            for line in status:
+                if line.startswith("VmRSS:"):
+                    fields = line.split()
+                    if len(fields) >= 2 and fields[1].isdigit():
+                        return int(fields[1]) * 1024
+    except OSError as exc:
+        raise OSError("process memory profiling requires /proc/self/status") from exc
+    raise OSError("/proc/self/status did not contain a valid VmRSS value")
 
 
 class PeakMemoryModel:

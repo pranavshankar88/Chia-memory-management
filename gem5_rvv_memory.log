@@ -1,0 +1,52 @@
+Global frequency set at 1000000000000 ticks per second
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+warn: RISC-V profile RVA23S64 has mandatory extensions not implemented/reportable by this gem5 configuration: H, Za64rs, Zawrs, Zcmop, Ziccamoa, Ziccif, Zicclsm, Ziccrse, Zihintntl, Zimop, Zkt, Zvbb, Zvkt, Sha, Shgatpa, Shtvala, Shvsatpa, Shvstvala, Ss1p13, Ssccptr, Sscofpmf, Ssnpm, Ssstateen, Sstc, Supm, Svade, Svinval, Svpbmt
+src/arch/riscv/isa.cc:325: info: RISC-V vector extension enabled, VLEN = 256 bits, ELEN = 64 bits
+src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:32] into equal-sized buckets. Rounding up.
+src/base/stats/storage.hh:278: warn: Bucket size (4) does not divide range [1:8] into equal-sized buckets. Rounding up.
+src/base/remote_gdb.cc:418: warn: Sockets disabled, not accepting gdb connections
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 26.0.0.0
+gem5 compiled Dec  1 2026 08:59:30
+gem5 started Dec  1 2026 14:07:20
+gem5 executing on LAPTOP-0894TLJI, pid 58105
+command line: /home/pranav/is/hardware-tools/gem5/build/RISCV/gem5.opt -d /tmp/chia-gem5-rvv-memory /home/pranav/is/hardware-tools/gem5/configs/example/gem5_library/riscv-rvv-example.py rvv-memcpy
+
+info: Standard input is not a terminal, disabling listeners.
+info: Using default config
+Resource 'rvv-memcpy' was not found locally. Downloading to '/home/pranav/.cache/gem5/rvv-memcpy-1.0.0'...
+Finished downloading resource 'rvv-memcpy'.
+Beginning simulation!
+src/sim/syscall_emul.cc:97: warn: ignoring syscall set_robust_list(...)
+      (further warnings will be suppressed)
+src/sim/syscall_emul.hh:1123: warn: readlink() called on '/proc/self/exe' may yield unexpected results in various settings.
+      Returning '/home/pranav/.cache/gem5/rvv-memcpy-1.0.0'
+src/sim/mem_state.cc:443: info: Increasing stack size by one page.
+src/sim/syscall_emul.cc:86: warn: ignoring syscall mprotect(...)
+/home/pranav/.cache/gem5/rvv-memcpy-1.0.0: pass
+	Command being timed: "/home/pranav/is/hardware-tools/gem5/build/RISCV/gem5.opt -d /tmp/chia-gem5-rvv-memory /home/pranav/is/hardware-tools/gem5/configs/example/gem5_library/riscv-rvv-example.py rvv-memcpy"
+	User time (seconds): 1.52
+	System time (seconds): 0.13
+	Percent of CPU this job got: 20%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.98
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 111992
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 32
+	Minor (reclaiming a frame) page faults: 16116
+	Voluntary context switches: 306
+	Involuntary context switches: 8
+	Swaps: 0
+	File system inputs: 184192
+	File system outputs: 1112
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

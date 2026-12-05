@@ -1,0 +1,23 @@
+warn: The se.py script is deprecated. It will be removed in future releases of  gem5.
+warn: Base 10 memory/cache size 128MB will be cast to base 2 size 128MiB.
+Global frequency set at 1000000000000 ticks per second
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+src/mem/dram_interface.cc:691: warn: DRAM device capacity (8192 Mbytes) does not match the address range assigned (128 Mbytes)
+warn: RISC-V profile RVA23S64 has mandatory extensions not implemented/reportable by this gem5 configuration: H, Za64rs, Zawrs, Zcmop, Ziccamoa, Ziccif, Zicclsm, Ziccrse, Zihintntl, Zimop, Zkt, Zvbb, Zvkt, Sha, Shgatpa, Shtvala, Shvsatpa, Shvstvala, Ss1p13, Ssccptr, Sscofpmf, Ssnpm, Ssstateen, Sstc, Supm, Svade, Svinval, Svpbmt
+src/arch/riscv/isa.cc:325: info: RISC-V vector extension enabled, VLEN = 256 bits, ELEN = 64 bits
+src/base/statistics.hh:279: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+src/base/remote_gdb.cc:418: warn: Sockets disabled, not accepting gdb connections
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 26.0.0.0
+gem5 compiled Dec  1 2026 08:59:30
+gem5 started Dec  1 2026 09:07:19
+gem5 executing on LAPTOP-0894TLJI, pid 7407
+command line: ./build/RISCV/gem5.opt -d /tmp/chia-gem5-hello-smoke configs/deprecated/example/se.py --cmd=/home/pranav/is/hardware-tools/gem5/tests/test-progs/hello/bin/riscv/linux/hello --cpu-type=RiscvAtomicSimpleCPU --mem-size=128MB --maxinsts=1000000
+
+info: Standard input is not a terminal, disabling listeners.
+**** REAL SIMULATION ****
+src/sim/mem_state.cc:443: info: Increasing stack size by one page.
+Hello world!
+Exiting @ tick 3524500 because exiting with last active thread context

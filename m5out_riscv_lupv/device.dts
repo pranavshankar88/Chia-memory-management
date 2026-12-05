@@ -1,0 +1,117 @@
+/dts-v1/;
+// version:		17
+// last_comp_version:	16
+// boot_cpuid_phys:	0x0
+
+/ {
+    #address-cells = <0x00000002>;
+    #size-cells = <0x00000002>;
+    compatible = "luplab,lupv";
+    memory@80000000 {
+        device_type = "memory";
+        reg = <0x00000000 0x80000000 0x00000000 0x08000000>;
+    };
+    cpus {
+        #address-cells = <0x00000001>;
+        #size-cells = <0x00000000>;
+        timebase-frequency = <0x05f5e100>;
+        cpu@0 {
+            device_type = "cpu";
+            reg = <0x00000000>;
+            mmu-type = "riscv,sv48";
+            status = "okay";
+            riscv,isa = "rv64imafdc";
+            compatible = "riscv";
+            interrupt-controller {
+                #interrupt-cells = <0x00000001>;
+                interrupt-controller;
+                compatible = "riscv,cpu-intc";
+                phandle = <0x00000001>;
+            };
+        };
+    };
+    lupv-clk {
+        phandle = <0x00000002>;
+        clock-frequency = <0x05f5e100>;
+        #clock-cells = <0x00000000>;
+        compatible = "fixed-clock";
+    };
+    soc {
+        #address-cells = <0x00000002>;
+        #size-cells = <0x00000002>;
+        ranges;
+        compatible = "simple-bus";
+        clint@2000000 {
+            reg = <0x00000000 0x02000000 0x00000000 0x0000c000>;
+            status = "disable";
+            interrupts-extended = <0x00000001 0x00000003 0x00000001 0x00000007>;
+            compatible = "riscv,clint0";
+        };
+        lupio-tmr@20006000 {
+            reg = <0x00000000 0x20006000 0x00000000 0x00001000>;
+            clocks = <0x00000002>;
+            interrupts-extended = <0x00000001 0x00000005>;
+            compatible = "lupio,tmr";
+        };
+        plic@c000000 {
+            reg = <0x00000000 0x0c000000 0x00000000 0x04000000>;
+            status = "disable";
+            #interrupt-cells = <0x00000001>;
+            phandle = <0x00000003>;
+            riscv,ndev = <0x00000000>;
+            interrupts-extended = <0x00000001 0x0000000b>;
+            interrupt-controller;
+            compatible = "riscv,plic0";
+        };
+        lupio-ipi@20001000 {
+            reg = <0x00000000 0x20001000 0x00000000 0x00001000>;
+            interrupts-extended = <0x00000001 0x00000001>;
+            interrupt-controller;
+            compatible = "lupio,ipi";
+        };
+        lupio-pic@20002000 {
+            reg = <0x00000000 0x20002000 0x00000000 0x00001000>;
+            #interrupt-cells = <0x00000001>;
+            phandle = <0x00000004>;
+            interrupts-extended = <0x00000001 0x00000009>;
+            interrupt-controller;
+            compatible = "lupio,pic";
+        };
+        lupio-blk@20000000 {
+            reg = <0x00000000 0x20000000 0x00000000 0x00001000>;
+            compatible = "lupio,blk";
+            interrupts-extended = <0x00000004 0x00000001>;
+        };
+        lupio-rng@20003000 {
+            reg = <0x00000000 0x20003000 0x00000000 0x00001000>;
+            compatible = "lupio,rng";
+            interrupts-extended = <0x00000004 0x00000002>;
+        };
+        lupio-sys@20005000 {
+            reg = <0x00000000 0x20005000 0x00000000 0x00001000>;
+            compatible = "syscon";
+            phandle = <0x00000005>;
+        };
+        poweroff {
+            compatible = "syscon-poweroff";
+            regmap = <0x00000005>;
+            offset = <0x00000000>;
+            value = <0x00000001>;
+        };
+        reboot {
+            compatible = "syscon-reboot";
+            regmap = <0x00000005>;
+            offset = <0x00000004>;
+            value = <0x00000001>;
+        };
+        lupio-rtc@20004000 {
+            reg = <0x00000000 0x20004000 0x00000000 0x00001000>;
+            compatible = "lupio,rtc";
+        };
+        lupio-tty@20007000 {
+            reg = <0x00000000 0x20007000 0x00000000 0x00001000>;
+            compatible = "lupio,tty";
+            interrupts-extended = <0x00000004 0x00000000>;
+        };
+    };
+};

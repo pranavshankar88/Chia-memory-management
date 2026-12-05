@@ -1,0 +1,1479 @@
+{
+  "ollama_version": "ollama version is 0.40.16",
+  "gpu": {
+    "name": "NVIDIA GeForce GTX 1650",
+    "memory_used_mib": 0,
+    "memory_total_mib": 4096
+  },
+  "context_length": 2048,
+  "max_generated_tokens": 32,
+  "repetitions_per_model": 5,
+  "sample_interval_s": 0.1,
+  "prompt_characters": 6194,
+  "models": [
+    {
+      "model": "qwen2.5:0.5b",
+      "metadata": {
+        "license": "apache-2.0",
+        "parameter_count": 494032768,
+        "parameter_size": "0.5B",
+        "quantization": "Q4_K_M",
+        "architecture": "qwen2",
+        "model_info": {
+          "qwen2.attention.head_count": 14,
+          "qwen2.attention.head_count_kv": 2,
+          "qwen2.block_count": 24,
+          "qwen2.context_length": 32768,
+          "qwen2.embedding_length": 896
+        },
+        "license_text": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright 2024 Alibaba Cloud\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.",
+        "model_file_size_bytes": 397821319,
+        "model_digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67"
+      },
+      "derived_kv_geometry": {
+        "layers": 24,
+        "attention_heads": 14,
+        "kv_heads": 2,
+        "head_dim": 64,
+        "kv_bytes_per_token_f16": 12288
+      },
+      "baseline": {
+        "gpu": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 0,
+          "memory_total_mib": 4096
+        },
+        "ollama": {
+          "processes": [
+            {
+              "pid": 231421,
+              "role": "ollama_server",
+              "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+              "rss_kib": 42900
+            }
+          ],
+          "total_rss_kib": 42900,
+          "runner_rss_kib": 0
+        },
+        "loaded_models": []
+      },
+      "warmup": {
+        "elapsed_ms": 4083.845202003431,
+        "prompt_eval_count": 1231,
+        "eval_count": 16,
+        "load_duration_ns": 2850659002,
+        "summary": {
+          "sample_count": 23,
+          "peak_gpu_used_mib": 501,
+          "peak_ollama_process_rss_kib": 643320,
+          "peak_model_runner_rss_kib": 599892,
+          "peak_ollama_reported_size_vram_bytes": 456382217
+        },
+        "sampling_errors": []
+      },
+      "repetitions": [
+        {
+          "iteration": 1,
+          "elapsed_ms": 129.68055000237655,
+          "prompt_eval_count": 1231,
+          "eval_count": 16,
+          "load_duration_ns": 1736467,
+          "prompt_eval_duration_ns": 6493000,
+          "eval_duration_ns": 97987000,
+          "estimated_active_kv_bytes_f16": 15323136,
+          "response": "The latest result is that the timing passes at 500 MHz.",
+          "samples": [
+            {
+              "timestamp": 1796178617.8604236,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 501,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 43428
+                  },
+                  {
+                    "pid": 234217,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515 --port 38509 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 601748
+                  }
+                ],
+                "total_rss_kib": 645176,
+                "runner_rss_kib": 601748
+              },
+              "loaded_models": [
+                {
+                  "name": "qwen2.5:0.5b",
+                  "model": "qwen2.5:0.5b",
+                  "size": 456382217,
+                  "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "qwen2",
+                    "families": [
+                      "qwen2"
+                    ],
+                    "parameter_size": "494.03M",
+                    "quantization_level": "Q4_K_M"
+                  },
+                  "expires_at": "2026-12-02T02:40:17.859676179Z",
+                  "size_vram": 456382217,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "sample_count": 1,
+            "peak_gpu_used_mib": 501,
+            "peak_ollama_process_rss_kib": 645176,
+            "peak_model_runner_rss_kib": 601748,
+            "peak_ollama_reported_size_vram_bytes": 456382217
+          },
+          "sampling_errors": []
+        },
+        {
+          "iteration": 2,
+          "elapsed_ms": 136.36602999758907,
+          "prompt_eval_count": 1231,
+          "eval_count": 16,
+          "load_duration_ns": 3448568,
+          "prompt_eval_duration_ns": 6768000,
+          "eval_duration_ns": 98236000,
+          "estimated_active_kv_bytes_f16": 15323136,
+          "response": "The latest result is that the timing passes at 500 MHz.",
+          "samples": [
+            {
+              "timestamp": 1796178617.9910653,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 501,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 43432
+                  },
+                  {
+                    "pid": 234217,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515 --port 38509 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 602988
+                  }
+                ],
+                "total_rss_kib": 646420,
+                "runner_rss_kib": 602988
+              },
+              "loaded_models": [
+                {
+                  "name": "qwen2.5:0.5b",
+                  "model": "qwen2.5:0.5b",
+                  "size": 456382217,
+                  "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "qwen2",
+                    "families": [
+                      "qwen2"
+                    ],
+                    "parameter_size": "494.03M",
+                    "quantization_level": "Q4_K_M"
+                  },
+                  "expires_at": "2026-12-02T02:40:17.990172714Z",
+                  "size_vram": 456382217,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "sample_count": 1,
+            "peak_gpu_used_mib": 501,
+            "peak_ollama_process_rss_kib": 646420,
+            "peak_model_runner_rss_kib": 602988,
+            "peak_ollama_reported_size_vram_bytes": 456382217
+          },
+          "sampling_errors": []
+        },
+        {
+          "iteration": 3,
+          "elapsed_ms": 129.5199039959698,
+          "prompt_eval_count": 1231,
+          "eval_count": 16,
+          "load_duration_ns": 1663868,
+          "prompt_eval_duration_ns": 6702000,
+          "eval_duration_ns": 96994000,
+          "estimated_active_kv_bytes_f16": 15323136,
+          "response": "The latest result is that the timing passes at 500 MHz.",
+          "samples": [
+            {
+              "timestamp": 1796178618.1283052,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 501,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 43432
+                  },
+                  {
+                    "pid": 234217,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515 --port 38509 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 604240
+                  }
+                ],
+                "total_rss_kib": 647672,
+                "runner_rss_kib": 604240
+              },
+              "loaded_models": [
+                {
+                  "name": "qwen2.5:0.5b",
+                  "model": "qwen2.5:0.5b",
+                  "size": 456382217,
+                  "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "qwen2",
+                    "families": [
+                      "qwen2"
+                    ],
+                    "parameter_size": "494.03M",
+                    "quantization_level": "Q4_K_M"
+                  },
+                  "expires_at": "2026-12-02T02:40:18.12756657Z",
+                  "size_vram": 456382217,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "sample_count": 1,
+            "peak_gpu_used_mib": 501,
+            "peak_ollama_process_rss_kib": 647672,
+            "peak_model_runner_rss_kib": 604240,
+            "peak_ollama_reported_size_vram_bytes": 456382217
+          },
+          "sampling_errors": []
+        },
+        {
+          "iteration": 4,
+          "elapsed_ms": 126.88799300667597,
+          "prompt_eval_count": 1231,
+          "eval_count": 16,
+          "load_duration_ns": 1780205,
+          "prompt_eval_duration_ns": 6750000,
+          "eval_duration_ns": 95357000,
+          "estimated_active_kv_bytes_f16": 15323136,
+          "response": "The latest result is that the timing passes at 500 MHz.",
+          "samples": [
+            {
+              "timestamp": 1796178618.2587354,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 501,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 43432
+                  },
+                  {
+                    "pid": 234217,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515 --port 38509 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 604884
+                  }
+                ],
+                "total_rss_kib": 648316,
+                "runner_rss_kib": 604884
+              },
+              "loaded_models": [
+                {
+                  "name": "qwen2.5:0.5b",
+                  "model": "qwen2.5:0.5b",
+                  "size": 456382217,
+                  "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "qwen2",
+                    "families": [
+                      "qwen2"
+                    ],
+                    "parameter_size": "494.03M",
+                    "quantization_level": "Q4_K_M"
+                  },
+                  "expires_at": "2026-12-02T02:40:18.25793689Z",
+                  "size_vram": 456382217,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "sample_count": 1,
+            "peak_gpu_used_mib": 501,
+            "peak_ollama_process_rss_kib": 648316,
+            "peak_model_runner_rss_kib": 604884,
+            "peak_ollama_reported_size_vram_bytes": 456382217
+          },
+          "sampling_errors": []
+        },
+        {
+          "iteration": 5,
+          "elapsed_ms": 130.57886900060112,
+          "prompt_eval_count": 1231,
+          "eval_count": 16,
+          "load_duration_ns": 2361942,
+          "prompt_eval_duration_ns": 6928000,
+          "eval_duration_ns": 98514000,
+          "estimated_active_kv_bytes_f16": 15323136,
+          "response": "The latest result is that the timing passes at 500 MHz.",
+          "samples": [
+            {
+              "timestamp": 1796178618.3864152,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 501,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 43436
+                  },
+                  {
+                    "pid": 234217,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515 --port 38509 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 604988
+                  }
+                ],
+                "total_rss_kib": 648424,
+                "runner_rss_kib": 604988
+              },
+              "loaded_models": [
+                {
+                  "name": "qwen2.5:0.5b",
+                  "model": "qwen2.5:0.5b",
+                  "size": 456382217,
+                  "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "qwen2",
+                    "families": [
+                      "qwen2"
+                    ],
+                    "parameter_size": "494.03M",
+                    "quantization_level": "Q4_K_M"
+                  },
+                  "expires_at": "2026-12-02T02:40:18.385772141Z",
+                  "size_vram": 456382217,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "sample_count": 1,
+            "peak_gpu_used_mib": 501,
+            "peak_ollama_process_rss_kib": 648424,
+            "peak_model_runner_rss_kib": 604988,
+            "peak_ollama_reported_size_vram_bytes": 456382217
+          },
+          "sampling_errors": []
+        }
+      ],
+      "steady_state_summary": {
+        "sample_count": 5,
+        "peak_gpu_used_mib": 501,
+        "peak_ollama_process_rss_kib": 648424,
+        "peak_model_runner_rss_kib": 604988,
+        "peak_ollama_reported_size_vram_bytes": 456382217
+      },
+      "kv_cache_log_evidence": [
+        "llama_kv_cache:      CUDA0 KV buffer size =    24.00 MiB",
+        "llama_kv_cache: size =   24.00 MiB (  2048 cells,  24 layers,  1/1 seqs), K (f16):   12.00 MiB, V (f16):   12.00 MiB"
+      ],
+      "request_latency_median_ms": 129.68055000237655
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "metadata": {
+        "license": "apache-2.0",
+        "parameter_count": 1543714304,
+        "parameter_size": "1.5B",
+        "quantization": "Q4_K_M",
+        "architecture": "qwen2",
+        "model_info": {
+          "qwen2.attention.head_count": 12,
+          "qwen2.attention.head_count_kv": 2,
+          "qwen2.block_count": 28,
+          "qwen2.context_length": 32768,
+          "qwen2.embedding_length": 1536
+        },
+        "license_text": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright 2024 Alibaba Cloud\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.",
+        "model_file_size_bytes": 986061892,
+        "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+      },
+      "derived_kv_geometry": {
+        "layers": 28,
+        "attention_heads": 12,
+        "kv_heads": 2,
+        "head_dim": 128,
+        "kv_bytes_per_token_f16": 28672
+      },
+      "baseline": {
+        "gpu": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 0,
+          "memory_total_mib": 4096
+        },
+        "ollama": {
+          "processes": [
+            {
+              "pid": 231421,
+              "role": "ollama_server",
+              "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+              "rss_kib": 43648
+            },
+            {
+              "pid": 234312,
+              "role": "helper",
+              "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --port 64639 --host 127.0.0.1 --no-webui --offline --verbose",
+              "rss_kib": 23204
+            }
+          ],
+          "total_rss_kib": 66852,
+          "runner_rss_kib": 0
+        },
+        "loaded_models": []
+      },
+      "warmup": {
+        "elapsed_ms": 7874.056660999486,
+        "prompt_eval_count": 1231,
+        "eval_count": 13,
+        "load_duration_ns": 4602015239,
+        "summary": {
+          "sample_count": 45,
+          "peak_gpu_used_mib": 1129,
+          "peak_ollama_process_rss_kib": 682532,
+          "peak_model_runner_rss_kib": 638784,
+          "peak_ollama_reported_size_vram_bytes": 1108565032
+        },
+        "sampling_errors": []
+      },
+      "repetitions": [
+        {
+          "iteration": 1,
+          "elapsed_ms": 176.21153400250478,
+          "prompt_eval_count": 1231,
+          "eval_count": 13,
+          "load_duration_ns": 1826434,
+          "prompt_eval_duration_ns": 12547000,
+          "eval_duration_ns": 140578000,
+          "estimated_active_kv_bytes_f16": 35667968,
+          "response": "The design meets timing requirements at 500 MHz.",
+          "samples": [
+            {
+              "timestamp": 1796178626.6959503,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 1129,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 43492
+                  },
+                  {
+                    "pid": 234392,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4 --port 37519 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 640616
+                  }
+                ],
+                "total_rss_kib": 684108,
+                "runner_rss_kib": 640616
+              },
+              "loaded_models": [
+                {
+                  "name": "qwen2.5:1.5b",
+                  "model": "qwen2.5:1.5b",
+                  "size": 1108565032,
+                  "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "qwen2",
+                    "families": [
+                      "qwen2"
+                    ],
+                    "parameter_size": "1.5B",
+                    "quantization_level": "Q4_K_M"
+                  },
+                  "expires_at": "2026-12-02T02:40:26.695187502Z",
+                  "size_vram": 1108565032,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            },
+            {
+              "timestamp": 1796178626.860704,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 1129,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 43492
+                  },
+                  {
+                    "pid": 234392,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4 --port 37519 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 640616
+                  }
+                ],
+                "total_rss_kib": 684108,
+                "runner_rss_kib": 640616
+              },
+              "loaded_models": [
+                {
+                  "name": "qwen2.5:1.5b",
+                  "model": "qwen2.5:1.5b",
+                  "size": 1108565032,
+                  "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "qwen2",
+                    "families": [
+                      "qwen2"
+                    ],
+                    "parameter_size": "1.5B",
+                    "quantization_level": "Q4_K_M"
+                  },
+                  "expires_at": "2026-12-02T02:40:26.695187502Z",
+                  "size_vram": 1108565032,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "sample_count": 2,
+            "peak_gpu_used_mib": 1129,
+            "peak_ollama_process_rss_kib": 684108,
+            "peak_model_runner_rss_kib": 640616,
+            "peak_ollama_reported_size_vram_bytes": 1108565032
+          },
+          "sampling_errors": []
+        },
+        {
+          "iteration": 2,
+          "elapsed_ms": 175.32402199867647,
+          "prompt_eval_count": 1231,
+          "eval_count": 13,
+          "load_duration_ns": 1636520,
+          "prompt_eval_duration_ns": 11336000,
+          "eval_duration_ns": 139356000,
+          "estimated_active_kv_bytes_f16": 35667968,
+          "response": "The design meets timing requirements at 500 MHz.",
+          "samples": [
+            {
+              "timestamp": 1796178626.9263873,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 1129,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 43492
+                  },
+                  {
+                    "pid": 234392,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4 --port 37519 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 641852
+                  }
+                ],
+                "total_rss_kib": 685344,
+                "runner_rss_kib": 641852
+              },
+              "loaded_models": [
+                {
+                  "name": "qwen2.5:1.5b",
+                  "model": "qwen2.5:1.5b",
+                  "size": 1108565032,
+                  "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "qwen2",
+                    "families": [
+                      "qwen2"
+                    ],
+                    "parameter_size": "1.5B",
+                    "quantization_level": "Q4_K_M"
+                  },
+                  "expires_at": "2026-12-02T02:40:26.872375343Z",
+                  "size_vram": 1108565032,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            },
+            {
+              "timestamp": 1796178627.093269,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 1129,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 43492
+                  },
+                  {
+                    "pid": 234392,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4 --port 37519 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 641852
+                  }
+                ],
+                "total_rss_kib": 685344,
+                "runner_rss_kib": 641852
+              },
+              "loaded_models": [
+                {
+                  "name": "qwen2.5:1.5b",
+                  "model": "qwen2.5:1.5b",
+                  "size": 1108565032,
+                  "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "qwen2",
+                    "families": [
+                      "qwen2"
+                    ],
+                    "parameter_size": "1.5B",
+                    "quantization_level": "Q4_K_M"
+                  },
+                  "expires_at": "2026-12-02T02:40:26.872375343Z",
+                  "size_vram": 1108565032,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "sample_count": 2,
+            "peak_gpu_used_mib": 1129,
+            "peak_ollama_process_rss_kib": 685344,
+            "peak_model_runner_rss_kib": 641852,
+            "peak_ollama_reported_size_vram_bytes": 1108565032
+          },
+          "sampling_errors": []
+        },
+        {
+          "iteration": 3,
+          "elapsed_ms": 171.04806900169933,
+          "prompt_eval_count": 1231,
+          "eval_count": 13,
+          "load_duration_ns": 1486007,
+          "prompt_eval_duration_ns": 11940000,
+          "eval_duration_ns": 137271000,
+          "estimated_active_kv_bytes_f16": 35667968,
+          "response": "The design meets timing requirements at 500 MHz.",
+          "samples": [
+            {
+              "timestamp": 1796178627.1535826,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 1129,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 43512
+                  },
+                  {
+                    "pid": 234392,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4 --port 37519 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 643108
+                  }
+                ],
+                "total_rss_kib": 686620,
+                "runner_rss_kib": 643108
+              },
+              "loaded_models": [
+                {
+                  "name": "qwen2.5:1.5b",
+                  "model": "qwen2.5:1.5b",
+                  "size": 1108565032,
+                  "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "qwen2",
+                    "families": [
+                      "qwen2"
+                    ],
+                    "parameter_size": "1.5B",
+                    "quantization_level": "Q4_K_M"
+                  },
+                  "expires_at": "2026-12-02T02:40:27.101739592Z",
+                  "size_vram": 1108565032,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "sample_count": 1,
+            "peak_gpu_used_mib": 1129,
+            "peak_ollama_process_rss_kib": 686620,
+            "peak_model_runner_rss_kib": 643108,
+            "peak_ollama_reported_size_vram_bytes": 1108565032
+          },
+          "sampling_errors": []
+        },
+        {
+          "iteration": 4,
+          "elapsed_ms": 177.26693900476675,
+          "prompt_eval_count": 1231,
+          "eval_count": 13,
+          "load_duration_ns": 1483022,
+          "prompt_eval_duration_ns": 11727000,
+          "eval_duration_ns": 140230000,
+          "estimated_active_kv_bytes_f16": 35667968,
+          "response": "The design meets timing requirements at 500 MHz.",
+          "samples": [
+            {
+              "timestamp": 1796178627.3253808,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 1129,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 43140
+                  },
+                  {
+                    "pid": 234392,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4 --port 37519 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 643756
+                  }
+                ],
+                "total_rss_kib": 686896,
+                "runner_rss_kib": 643756
+              },
+              "loaded_models": [
+                {
+                  "name": "qwen2.5:1.5b",
+                  "model": "qwen2.5:1.5b",
+                  "size": 1108565032,
+                  "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "qwen2",
+                    "families": [
+                      "qwen2"
+                    ],
+                    "parameter_size": "1.5B",
+                    "quantization_level": "Q4_K_M"
+                  },
+                  "expires_at": "2026-12-02T02:40:27.324238543Z",
+                  "size_vram": 1108565032,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            },
+            {
+              "timestamp": 1796178627.49471,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 1129,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 43152
+                  },
+                  {
+                    "pid": 234392,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4 --port 37519 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 643756
+                  }
+                ],
+                "total_rss_kib": 686908,
+                "runner_rss_kib": 643756
+              },
+              "loaded_models": [
+                {
+                  "name": "qwen2.5:1.5b",
+                  "model": "qwen2.5:1.5b",
+                  "size": 1108565032,
+                  "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "qwen2",
+                    "families": [
+                      "qwen2"
+                    ],
+                    "parameter_size": "1.5B",
+                    "quantization_level": "Q4_K_M"
+                  },
+                  "expires_at": "2026-12-02T02:40:27.324238543Z",
+                  "size_vram": 1108565032,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "sample_count": 2,
+            "peak_gpu_used_mib": 1129,
+            "peak_ollama_process_rss_kib": 686908,
+            "peak_model_runner_rss_kib": 643756,
+            "peak_ollama_reported_size_vram_bytes": 1108565032
+          },
+          "sampling_errors": []
+        },
+        {
+          "iteration": 5,
+          "elapsed_ms": 174.24672200286295,
+          "prompt_eval_count": 1231,
+          "eval_count": 13,
+          "load_duration_ns": 1519961,
+          "prompt_eval_duration_ns": 12333000,
+          "eval_duration_ns": 139713000,
+          "estimated_active_kv_bytes_f16": 35667968,
+          "response": "The design meets timing requirements at 500 MHz.",
+          "samples": [
+            {
+              "timestamp": 1796178627.5592275,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 1129,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 43176
+                  },
+                  {
+                    "pid": 234392,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4 --port 37519 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 643856
+                  }
+                ],
+                "total_rss_kib": 687032,
+                "runner_rss_kib": 643856
+              },
+              "loaded_models": [
+                {
+                  "name": "qwen2.5:1.5b",
+                  "model": "qwen2.5:1.5b",
+                  "size": 1108565032,
+                  "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "qwen2",
+                    "families": [
+                      "qwen2"
+                    ],
+                    "parameter_size": "1.5B",
+                    "quantization_level": "Q4_K_M"
+                  },
+                  "expires_at": "2026-12-02T02:40:27.502664677Z",
+                  "size_vram": 1108565032,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            },
+            {
+              "timestamp": 1796178627.7254162,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 1129,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 43176
+                  },
+                  {
+                    "pid": 234392,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4 --port 37519 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 643856
+                  }
+                ],
+                "total_rss_kib": 687032,
+                "runner_rss_kib": 643856
+              },
+              "loaded_models": [
+                {
+                  "name": "qwen2.5:1.5b",
+                  "model": "qwen2.5:1.5b",
+                  "size": 1108565032,
+                  "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "qwen2",
+                    "families": [
+                      "qwen2"
+                    ],
+                    "parameter_size": "1.5B",
+                    "quantization_level": "Q4_K_M"
+                  },
+                  "expires_at": "2026-12-02T02:40:27.502664677Z",
+                  "size_vram": 1108565032,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "sample_count": 2,
+            "peak_gpu_used_mib": 1129,
+            "peak_ollama_process_rss_kib": 687032,
+            "peak_model_runner_rss_kib": 643856,
+            "peak_ollama_reported_size_vram_bytes": 1108565032
+          },
+          "sampling_errors": []
+        }
+      ],
+      "steady_state_summary": {
+        "sample_count": 9,
+        "peak_gpu_used_mib": 1129,
+        "peak_ollama_process_rss_kib": 687032,
+        "peak_model_runner_rss_kib": 643856,
+        "peak_ollama_reported_size_vram_bytes": 1108565032
+      },
+      "kv_cache_log_evidence": [
+        "llama_kv_cache:      CUDA0 KV buffer size =    56.00 MiB",
+        "llama_kv_cache: size =   56.00 MiB (  2048 cells,  28 layers,  1/1 seqs), K (f16):   28.00 MiB, V (f16):   28.00 MiB"
+      ],
+      "request_latency_median_ms": 175.32402199867647
+    },
+    {
+      "model": "smollm2:1.7b",
+      "metadata": {
+        "license": "apache-2.0",
+        "parameter_count": 1711376384,
+        "parameter_size": "1.7B",
+        "quantization": "Q8_0",
+        "architecture": "llama",
+        "model_info": {
+          "llama.attention.head_count": 32,
+          "llama.attention.head_count_kv": 32,
+          "llama.block_count": 24,
+          "llama.context_length": 8192,
+          "llama.embedding_length": 2048
+        },
+        "license_text": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright [yyyy] [name of copyright owner]\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.",
+        "model_file_size_bytes": 1820428533,
+        "model_digest": "cef4a1e09247f018ca0c482ad4c2ce1474aba5e87f245dacf97f07948d05d8b4"
+      },
+      "derived_kv_geometry": {
+        "layers": 24,
+        "attention_heads": 32,
+        "kv_heads": 32,
+        "head_dim": 64,
+        "kv_bytes_per_token_f16": 196608
+      },
+      "baseline": {
+        "gpu": {
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_used_mib": 0,
+          "memory_total_mib": 4096
+        },
+        "ollama": {
+          "processes": [
+            {
+              "pid": 231421,
+              "role": "ollama_server",
+              "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+              "rss_kib": 43176
+            },
+            {
+              "pid": 234533,
+              "role": "helper",
+              "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --port 62133 --host 127.0.0.1 --no-webui --offline --verbose",
+              "rss_kib": 93816
+            }
+          ],
+          "total_rss_kib": 136992,
+          "runner_rss_kib": 0
+        },
+        "loaded_models": []
+      },
+      "warmup": {
+        "elapsed_ms": 10743.179783996311,
+        "prompt_eval_count": 1991,
+        "eval_count": 7,
+        "load_duration_ns": 4294628014,
+        "summary": {
+          "sample_count": 63,
+          "peak_gpu_used_mib": 2253,
+          "peak_ollama_process_rss_kib": 549720,
+          "peak_model_runner_rss_kib": 505964,
+          "peak_ollama_reported_size_vram_bytes": 2290498927
+        },
+        "sampling_errors": []
+      },
+      "repetitions": [
+        {
+          "iteration": 1,
+          "elapsed_ms": 131.79402399691753,
+          "prompt_eval_count": 1991,
+          "eval_count": 7,
+          "load_duration_ns": 1569468,
+          "prompt_eval_duration_ns": 16143000,
+          "eval_duration_ns": 93401000,
+          "estimated_active_kv_bytes_f16": 392822784,
+          "response": "I will preserve the interface.",
+          "samples": [
+            {
+              "timestamp": 1796178638.8725111,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 2253,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 43412
+                  },
+                  {
+                    "pid": 234613,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-4d2396b16114669389d7555c15a1592aad584750310f648edad5ca8c4eccda17 --port 39577 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 507820
+                  }
+                ],
+                "total_rss_kib": 551232,
+                "runner_rss_kib": 507820
+              },
+              "loaded_models": [
+                {
+                  "name": "smollm2:1.7b",
+                  "model": "smollm2:1.7b",
+                  "size": 2290498927,
+                  "digest": "cef4a1e09247f018ca0c482ad4c2ce1474aba5e87f245dacf97f07948d05d8b4",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "llama",
+                    "families": [
+                      "llama"
+                    ],
+                    "parameter_size": "1.7B",
+                    "quantization_level": "Q8_0"
+                  },
+                  "expires_at": "2026-12-02T02:40:38.865754638Z",
+                  "size_vram": 2290498927,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "sample_count": 1,
+            "peak_gpu_used_mib": 2253,
+            "peak_ollama_process_rss_kib": 551232,
+            "peak_model_runner_rss_kib": 507820,
+            "peak_ollama_reported_size_vram_bytes": 2290498927
+          },
+          "sampling_errors": []
+        },
+        {
+          "iteration": 2,
+          "elapsed_ms": 134.81883500207914,
+          "prompt_eval_count": 1991,
+          "eval_count": 7,
+          "load_duration_ns": 1573761,
+          "prompt_eval_duration_ns": 16290000,
+          "eval_duration_ns": 95191000,
+          "estimated_active_kv_bytes_f16": 392822784,
+          "response": "I will preserve the interface.",
+          "samples": [
+            {
+              "timestamp": 1796178639.00505,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 2253,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 43412
+                  },
+                  {
+                    "pid": 234613,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-4d2396b16114669389d7555c15a1592aad584750310f648edad5ca8c4eccda17 --port 39577 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 509064
+                  }
+                ],
+                "total_rss_kib": 552476,
+                "runner_rss_kib": 509064
+              },
+              "loaded_models": [
+                {
+                  "name": "smollm2:1.7b",
+                  "model": "smollm2:1.7b",
+                  "size": 2290498927,
+                  "digest": "cef4a1e09247f018ca0c482ad4c2ce1474aba5e87f245dacf97f07948d05d8b4",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "llama",
+                    "families": [
+                      "llama"
+                    ],
+                    "parameter_size": "1.7B",
+                    "quantization_level": "Q8_0"
+                  },
+                  "expires_at": "2026-12-02T02:40:39.004438166Z",
+                  "size_vram": 2290498927,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "sample_count": 1,
+            "peak_gpu_used_mib": 2253,
+            "peak_ollama_process_rss_kib": 552476,
+            "peak_model_runner_rss_kib": 509064,
+            "peak_ollama_reported_size_vram_bytes": 2290498927
+          },
+          "sampling_errors": []
+        },
+        {
+          "iteration": 3,
+          "elapsed_ms": 136.5893039983348,
+          "prompt_eval_count": 1991,
+          "eval_count": 7,
+          "load_duration_ns": 1457662,
+          "prompt_eval_duration_ns": 16611999,
+          "eval_duration_ns": 96866000,
+          "estimated_active_kv_bytes_f16": 392822784,
+          "response": "I will preserve the interface.",
+          "samples": [
+            {
+              "timestamp": 1796178639.1406631,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 2253,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 43592
+                  },
+                  {
+                    "pid": 234613,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-4d2396b16114669389d7555c15a1592aad584750310f648edad5ca8c4eccda17 --port 39577 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 510312
+                  }
+                ],
+                "total_rss_kib": 553904,
+                "runner_rss_kib": 510312
+              },
+              "loaded_models": [
+                {
+                  "name": "smollm2:1.7b",
+                  "model": "smollm2:1.7b",
+                  "size": 2290498927,
+                  "digest": "cef4a1e09247f018ca0c482ad4c2ce1474aba5e87f245dacf97f07948d05d8b4",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "llama",
+                    "families": [
+                      "llama"
+                    ],
+                    "parameter_size": "1.7B",
+                    "quantization_level": "Q8_0"
+                  },
+                  "expires_at": "2026-12-02T02:40:39.139725908Z",
+                  "size_vram": 2290498927,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "sample_count": 1,
+            "peak_gpu_used_mib": 2253,
+            "peak_ollama_process_rss_kib": 553904,
+            "peak_model_runner_rss_kib": 510312,
+            "peak_ollama_reported_size_vram_bytes": 2290498927
+          },
+          "sampling_errors": []
+        },
+        {
+          "iteration": 4,
+          "elapsed_ms": 135.88937299937243,
+          "prompt_eval_count": 1991,
+          "eval_count": 7,
+          "load_duration_ns": 1625140,
+          "prompt_eval_duration_ns": 16071000,
+          "eval_duration_ns": 94959000,
+          "estimated_active_kv_bytes_f16": 392822784,
+          "response": "I will preserve the interface.",
+          "samples": [
+            {
+              "timestamp": 1796178639.2779965,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 2253,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 43664
+                  },
+                  {
+                    "pid": 234613,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-4d2396b16114669389d7555c15a1592aad584750310f648edad5ca8c4eccda17 --port 39577 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 510972
+                  }
+                ],
+                "total_rss_kib": 554636,
+                "runner_rss_kib": 510972
+              },
+              "loaded_models": [
+                {
+                  "name": "smollm2:1.7b",
+                  "model": "smollm2:1.7b",
+                  "size": 2290498927,
+                  "digest": "cef4a1e09247f018ca0c482ad4c2ce1474aba5e87f245dacf97f07948d05d8b4",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "llama",
+                    "families": [
+                      "llama"
+                    ],
+                    "parameter_size": "1.7B",
+                    "quantization_level": "Q8_0"
+                  },
+                  "expires_at": "2026-12-02T02:40:39.277381941Z",
+                  "size_vram": 2290498927,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "sample_count": 1,
+            "peak_gpu_used_mib": 2253,
+            "peak_ollama_process_rss_kib": 554636,
+            "peak_model_runner_rss_kib": 510972,
+            "peak_ollama_reported_size_vram_bytes": 2290498927
+          },
+          "sampling_errors": []
+        },
+        {
+          "iteration": 5,
+          "elapsed_ms": 134.64962699799798,
+          "prompt_eval_count": 1991,
+          "eval_count": 7,
+          "load_duration_ns": 1539277,
+          "prompt_eval_duration_ns": 16128000,
+          "eval_duration_ns": 95890000,
+          "estimated_active_kv_bytes_f16": 392822784,
+          "response": "I will preserve the interface.",
+          "samples": [
+            {
+              "timestamp": 1796178639.4150553,
+              "gpu": {
+                "name": "NVIDIA GeForce GTX 1650",
+                "memory_used_mib": 2253,
+                "memory_total_mib": 4096
+              },
+              "ollama": {
+                "processes": [
+                  {
+                    "pid": 231421,
+                    "role": "ollama_server",
+                    "command": "/home/pranav/.local/tools/ollama/bin/ollama serve",
+                    "rss_kib": 42992
+                  },
+                  {
+                    "pid": 234613,
+                    "role": "model_runner",
+                    "command": "/home/pranav/.local/tools/ollama/lib/ollama/llama-server --model /home/pranav/.local/share/ollama/blobs/sha256-4d2396b16114669389d7555c15a1592aad584750310f648edad5ca8c4eccda17 --port 39577 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4",
+                    "rss_kib": 511060
+                  }
+                ],
+                "total_rss_kib": 554052,
+                "runner_rss_kib": 511060
+              },
+              "loaded_models": [
+                {
+                  "name": "smollm2:1.7b",
+                  "model": "smollm2:1.7b",
+                  "size": 2290498927,
+                  "digest": "cef4a1e09247f018ca0c482ad4c2ce1474aba5e87f245dacf97f07948d05d8b4",
+                  "details": {
+                    "parent_model": "",
+                    "format": "gguf",
+                    "family": "llama",
+                    "families": [
+                      "llama"
+                    ],
+                    "parameter_size": "1.7B",
+                    "quantization_level": "Q8_0"
+                  },
+                  "expires_at": "2026-12-02T02:40:39.41382744Z",
+                  "size_vram": 2290498927,
+                  "context_length": 2048,
+                  "runner": "llamacpp"
+                }
+              ]
+            }
+          ],
+          "summary": {
+            "sample_count": 1,
+            "peak_gpu_used_mib": 2253,
+            "peak_ollama_process_rss_kib": 554052,
+            "peak_model_runner_rss_kib": 511060,
+            "peak_ollama_reported_size_vram_bytes": 2290498927
+          },
+          "sampling_errors": []
+        }
+      ],
+      "steady_state_summary": {
+        "sample_count": 5,
+        "peak_gpu_used_mib": 2253,
+        "peak_ollama_process_rss_kib": 554636,
+        "peak_model_runner_rss_kib": 511060,
+        "peak_ollama_reported_size_vram_bytes": 2290498927
+      },
+      "kv_cache_log_evidence": [
+        "llama_kv_cache:      CUDA0 KV buffer size =   384.00 MiB",
+        "llama_kv_cache: size =  384.00 MiB (  2048 cells,  24 layers,  1/1 seqs), K (f16):  192.00 MiB, V (f16):  192.00 MiB"
+      ],
+      "request_latency_median_ms": 134.81883500207914
+    }
+  ]
+}

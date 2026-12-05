@@ -1,3 +1,5 @@
+`timescale 1ns/1ps
+
 module toy_alu (
     input  logic [7:0] a,
     input  logic [7:0] b,

@@ -1,0 +1,580 @@
+{
+  "model": "/home/pranav/.cache/huggingface/models/Qwen2.5-0.5B-Instruct",
+  "vllm_url": "http://127.0.0.1:8000",
+  "temperature": 0.1,
+  "seeds": [
+    2023112011,
+    2023112018,
+    2023120101
+  ],
+  "design_specs": {
+    "0": "operation 0 is 9-bit zero-extended addition; operation 1 is 9-bit subtraction modulo 512; operation 2 is 8-bit XOR zero-extended to 9 bits; operation 3 is 8-bit AND zero-extended to 9 bits.",
+    "1": "operation 0 is 9-bit zero-extended addition; operation 1 is 8-bit XOR zero-extended to 9 bits; operation 2 is 8-bit OR zero-extended to 9 bits; operation 3 is 9-bit subtraction modulo 512.",
+    "2": "operation 0 is 8-bit AND zero-extended to 9 bits; operation 1 is 9-bit zero-extended addition; operation 2 is 9-bit subtraction modulo 512; operation 3 is 8-bit XOR zero-extended to 9 bits."
+  },
+  "oracle": "Compile candidate toy_alu with Verilator and exhaustively check 262144 operator/input combinations.",
+  "expected_prefix_cache": "enabled on the serving process",
+  "results_by_condition": {
+    "raw": {
+      "candidate_count": 9,
+      "unique_candidate_count": 9,
+      "compile_pass_count": 4,
+      "oracle_pass_count": 0,
+      "prompt_sizes_by_design": {
+        "0": {
+          "chars": 3308,
+          "tokens": 857
+        },
+        "1": {
+          "chars": 3307,
+          "tokens": 857
+        },
+        "2": {
+          "chars": 3308,
+          "tokens": 857
+        }
+      },
+      "prefix_cache_hit_rate_after": [
+        0.0,
+        0.4573643410852713,
+        0.6585365853658537,
+        0.701067615658363,
+        0.7226890756302522,
+        0.7713625866050808,
+        0.7779960707269156,
+        0.7811965811965812,
+        0.8063540090771558
+      ]
+    },
+    "compacted": {
+      "candidate_count": 9,
+      "unique_candidate_count": 9,
+      "compile_pass_count": 7,
+      "oracle_pass_count": 0,
+      "prompt_sizes_by_design": {
+        "0": {
+          "chars": 1024,
+          "tokens": 371
+        },
+        "1": {
+          "chars": 1023,
+          "tokens": 371
+        },
+        "2": {
+          "chars": 1024,
+          "tokens": 371
+        }
+      },
+      "prefix_cache_hit_rate_after": [
+        0.07894736842105263,
+        0.5394736842105263,
+        0.692982456140351,
+        0.6743421052631579,
+        0.7394736842105263,
+        0.7828947368421053,
+        0.7593984962406015,
+        0.7894736842105263,
+        0.8128654970760234
+      ]
+    }
+  },
+  "paired_seed_results": [
+    {
+      "design_id": 0,
+      "seed": 2023112011,
+      "raw_candidate_sha256": "584d6dd30fa4130d2220c81479707840ebea83d5b781a31e8f4b929163c8f22f",
+      "compacted_candidate_sha256": "8216f42a61a26def066814ec3229b0be4f1a5f973bb344a1f0a7c65265283d57",
+      "raw_oracle_passed": false,
+      "compacted_oracle_passed": false,
+      "quality_parity": true
+    },
+    {
+      "design_id": 0,
+      "seed": 2023112018,
+      "raw_candidate_sha256": "8aed949f074c3c8816e8b27619712521632efc01386d71a707a6bb557155128d",
+      "compacted_candidate_sha256": "8aed949f074c3c8816e8b27619712521632efc01386d71a707a6bb557155128d",
+      "raw_oracle_passed": false,
+      "compacted_oracle_passed": false,
+      "quality_parity": true
+    },
+    {
+      "design_id": 0,
+      "seed": 2023120101,
+      "raw_candidate_sha256": "c8d7fb0281e09c514ecffefeef22771e556b31d247211a5cbec2527f4934ac47",
+      "compacted_candidate_sha256": "c631b45c8c6867b44b55feebbfd041cdf06dea6f2fc3e4cbb7f8a2241ce91459",
+      "raw_oracle_passed": false,
+      "compacted_oracle_passed": false,
+      "quality_parity": true
+    },
+    {
+      "design_id": 1,
+      "seed": 2023112011,
+      "raw_candidate_sha256": "7d496de81b7c3fce2f77d362d9bf22eeb966a03560bccb0291132631dd211940",
+      "compacted_candidate_sha256": "7d496de81b7c3fce2f77d362d9bf22eeb966a03560bccb0291132631dd211940",
+      "raw_oracle_passed": false,
+      "compacted_oracle_passed": false,
+      "quality_parity": true
+    },
+    {
+      "design_id": 1,
+      "seed": 2023112018,
+      "raw_candidate_sha256": "1a7ac4338301b95def6d72474a659a54c948aa8c757e4825ba6d337ee6e31366",
+      "compacted_candidate_sha256": "b245035463ebc2aa492bf56582bf3246fd0ff4a349c2193f83dc7713ee6fe748",
+      "raw_oracle_passed": false,
+      "compacted_oracle_passed": false,
+      "quality_parity": true
+    },
+    {
+      "design_id": 1,
+      "seed": 2023120101,
+      "raw_candidate_sha256": "37c5f395f9ef46b4251c7d49621938ececeab7af8bc2cd2259069a67128b1845",
+      "compacted_candidate_sha256": "6e9fe98ad3f4318e747b343d7ab66560dcc3f48dc350c32bf0ea4e69b3d68c3f",
+      "raw_oracle_passed": false,
+      "compacted_oracle_passed": false,
+      "quality_parity": true
+    },
+    {
+      "design_id": 2,
+      "seed": 2023112011,
+      "raw_candidate_sha256": "b884aaf2c497c0a5b057ce03d83f96d70f30f8b81c6f76536eea71edd89ee7e2",
+      "compacted_candidate_sha256": "2c9a099a48b51a20eff7e812f32f99ffffbd7dfb835e037d1b0eb94874cba954",
+      "raw_oracle_passed": false,
+      "compacted_oracle_passed": false,
+      "quality_parity": true
+    },
+    {
+      "design_id": 2,
+      "seed": 2023112018,
+      "raw_candidate_sha256": "6c18550c079a68c164204b97da096ee17e27bb6557dc3b33b266ffe8f7855654",
+      "compacted_candidate_sha256": "2a1040538aadc26562d495d2f8efef57feb12f7a2d5b9abeb6b3c328604b9c0a",
+      "raw_oracle_passed": false,
+      "compacted_oracle_passed": false,
+      "quality_parity": true
+    },
+    {
+      "design_id": 2,
+      "seed": 2023120101,
+      "raw_candidate_sha256": "f13a24797a3260056b1be7bd7c9ad739a4f88e471e92164d41f39abdbfe50439",
+      "compacted_candidate_sha256": "3ea69f9944056b664dba33fbbb9caf0554ea6c601c33e919724e74020060d02f",
+      "raw_oracle_passed": false,
+      "compacted_oracle_passed": false,
+      "quality_parity": true
+    }
+  ],
+  "samples": [
+    {
+      "condition": "raw",
+      "design_id": 0,
+      "seed": 2023112011,
+      "elapsed_ms": 16600.0014109959,
+      "prompt_chars": 3308,
+      "prompt_tokens": 857,
+      "completion_tokens": 256,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // 8-bit ALU operation\n    logic [7:0] carry;\n    logic [7:0] result;\n\n    // 9-bit addition\n    always_comb begin\n        case (op)\n            2'd0: result = {1'b0, a} + {1'b0, b};\n            2'd1: result = {1'b0, a} - {1'b0, b};\n            2'd2: result = {1'b0, (a ^ b)};\n            default: result = {1'b0, (a & b)};\n            endcase\n    end\n\n    // 9-bit subtraction modulo 512\n    always_comb begin\n        case (op)\n            2'd0: carry = {1'b0, a} + {1'b0, b};\n            2'd1: carry = {1'b0, a} - {1'b0, b};\n            2'd2: carry",
+      "candidate_source": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // 8-bit ALU operation\n    logic [7:0] carry;\n    logic [7:0] result;\n\n    // 9-bit addition\n    always_comb begin\n        case (op)\n            2'd0: result = {1'b0, a} + {1'b0, b};\n            2'd1: result = {1'b0, a} - {1'b0, b};\n            2'd2: result = {1'b0, (a ^ b)};\n            default: result = {1'b0, (a & b)};\n            endcase\n    end\n\n    // 9-bit subtraction modulo 512\n    always_comb begin\n        case (op)\n            2'd0: carry = {1'b0, a} + {1'b0, b};\n            2'd1: carry = {1'b0, a} - {1'b0, b};\n            2'd2: carry",
+      "candidate_sha256": "584d6dd30fa4130d2220c81479707840ebea83d5b781a31e8f4b929163c8f22f",
+      "oracle": {
+        "compile_passed": false,
+        "oracle_passed": false,
+        "failure": "Verilator compilation failed",
+        "compile_log_tail": "%Error: /tmp/chia-alu-quality-p3c_475r/candidate.sv:1:1: Define or directive not defined: '`systemverilog'\n    1 | `systemverilog\n      | ^~~~~~~~~~~~~~\n%Error: /tmp/chia-alu-quality-p3c_475r/candidate.sv:28:19: syntax error, unexpected end of file\n   28 |             2'd2: carry\n      |                   ^~~~~\n%Error: Cannot continue\n"
+      },
+      "active_metric_sample_count": 137,
+      "prefix_cache_hit_rate_peak_while_active": 0.0,
+      "prefix_cache_hit_rate_after": 0.0,
+      "kv_cache_usage_peak_while_active": 0.010757645612417432,
+      "sampling_errors": []
+    },
+    {
+      "condition": "compacted",
+      "design_id": 0,
+      "seed": 2023112011,
+      "elapsed_ms": 16038.931685005082,
+      "prompt_chars": 1024,
+      "prompt_tokens": 371,
+      "completion_tokens": 256,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // 8-bit ALU operation\n    logic [7:0] carry;\n    logic [7:0] result;\n\n    // 2's complement for carry\n    logic [7:0] carry_2c;\n\n    // 2's complement for result\n    logic [7:0] result_2c;\n\n    // 2's complement for carry\n    logic [7:0] carry_2c_2;\n\n    // 2's complement for result\n    logic [7:0] result_2c_2;\n\n    // 2's complement for carry\n    logic [7:0] carry_2c_4;\n\n    // 2's complement for result\n    logic [7:0] result_2c_4;\n\n    // 2's complement for carry\n    logic [7:0] carry_2c_8;\n\n    // 2's complement for result\n    logic [7:0] result_2c_",
+      "candidate_source": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // 8-bit ALU operation\n    logic [7:0] carry;\n    logic [7:0] result;\n\n    // 2's complement for carry\n    logic [7:0] carry_2c;\n\n    // 2's complement for result\n    logic [7:0] result_2c;\n\n    // 2's complement for carry\n    logic [7:0] carry_2c_2;\n\n    // 2's complement for result\n    logic [7:0] result_2c_2;\n\n    // 2's complement for carry\n    logic [7:0] carry_2c_4;\n\n    // 2's complement for result\n    logic [7:0] result_2c_4;\n\n    // 2's complement for carry\n    logic [7:0] carry_2c_8;\n\n    // 2's complement for result\n    logic [7:0] result_2c_",
+      "candidate_sha256": "8216f42a61a26def066814ec3229b0be4f1a5f973bb344a1f0a7c65265283d57",
+      "oracle": {
+        "compile_passed": false,
+        "oracle_passed": false,
+        "failure": "Verilator compilation failed",
+        "compile_log_tail": "%Error: /tmp/chia-alu-quality-hlxv4nfi/candidate.sv:1:1: Define or directive not defined: '`systemverilog'\n    1 | `systemverilog\n      | ^~~~~~~~~~~~~~\n%Error: /tmp/chia-alu-quality-hlxv4nfi/candidate.sv:35:17: syntax error, unexpected end of file, expecting ',' or ';'\n   35 |     logic [7:0] result_2c_\n      |                 ^~~~~~~~~~\n%Error: Cannot continue\n"
+      },
+      "active_metric_sample_count": 128,
+      "prefix_cache_hit_rate_peak_while_active": 0.07894736842105263,
+      "prefix_cache_hit_rate_after": 0.07894736842105263,
+      "kv_cache_usage_peak_while_active": 0.0061472260642385645,
+      "sampling_errors": []
+    },
+    {
+      "condition": "raw",
+      "design_id": 0,
+      "seed": 2023112018,
+      "elapsed_ms": 9855.085668998072,
+      "prompt_chars": 3308,
+      "prompt_tokens": 857,
+      "completion_tokens": 170,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a & b;\n\n    // Example implementation\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a & b;\n\nendmodule\n```",
+      "candidate_source": "module toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a & b;\n\n    // Example implementation\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a & b;\n\nendmodule",
+      "candidate_sha256": "8aed949f074c3c8816e8b27619712521632efc01386d71a707a6bb557155128d",
+      "oracle": {
+        "compile_passed": true,
+        "oracle_passed": false,
+        "simulation_exit_code": 0,
+        "simulation_output": "FAIL a=0 b=1 op=0 got=0 expected=1\nFAIL a=0 b=2 op=0 got=0 expected=2\nFAIL a=0 b=3 op=0 got=0 expected=3\nFAIL a=0 b=4 op=0 got=0 expected=4\nFAIL a=0 b=5 op=0 got=0 expected=5\nFAIL a=0 b=6 op=0 got=0 expected=6\nFAIL a=0 b=7 op=0 got=0 expected=7\nFAIL a=0 b=8 op=0 got=0 expected=8\nFAIL a=0 b=9 op=0 got=0 expected=9\nFAIL a=0 b=10 op=0 got=0 expected=10\nFAIL toy_alu_quality variant=0 failures=255070 checks=262144\n- /home/pranav/is/chia/toy_design/toy_alu_quality_tb.sv:84: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01\n- Verilator: $finish at 262us; walltime 0.038 s; speed 6.835 ms/s\n- Verilator: cpu 0.038 s on 1 threads; alloced 89 MB\n"
+      },
+      "active_metric_sample_count": 90,
+      "prefix_cache_hit_rate_peak_while_active": 0.4573643410852713,
+      "prefix_cache_hit_rate_after": 0.4573643410852713,
+      "kv_cache_usage_peak_while_active": 0.009835561702781659,
+      "sampling_errors": []
+    },
+    {
+      "condition": "compacted",
+      "design_id": 0,
+      "seed": 2023112018,
+      "elapsed_ms": 8576.993569993647,
+      "prompt_chars": 1024,
+      "prompt_tokens": 371,
+      "completion_tokens": 170,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a & b;\n\n    // Example implementation\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a & b;\n\nendmodule\n```",
+      "candidate_source": "module toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a & b;\n\n    // Example implementation\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a & b;\n\nendmodule",
+      "candidate_sha256": "8aed949f074c3c8816e8b27619712521632efc01386d71a707a6bb557155128d",
+      "oracle": {
+        "compile_passed": true,
+        "oracle_passed": false,
+        "simulation_exit_code": 0,
+        "simulation_output": "FAIL a=0 b=1 op=0 got=0 expected=1\nFAIL a=0 b=2 op=0 got=0 expected=2\nFAIL a=0 b=3 op=0 got=0 expected=3\nFAIL a=0 b=4 op=0 got=0 expected=4\nFAIL a=0 b=5 op=0 got=0 expected=5\nFAIL a=0 b=6 op=0 got=0 expected=6\nFAIL a=0 b=7 op=0 got=0 expected=7\nFAIL a=0 b=8 op=0 got=0 expected=8\nFAIL a=0 b=9 op=0 got=0 expected=9\nFAIL a=0 b=10 op=0 got=0 expected=10\nFAIL toy_alu_quality variant=0 failures=255070 checks=262144\n- /home/pranav/is/chia/toy_design/toy_alu_quality_tb.sv:84: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01\n- Verilator: $finish at 262us; walltime 0.038 s; speed 6.707 ms/s\n- Verilator: cpu 0.039 s on 1 threads; alloced 89 MB\n"
+      },
+      "active_metric_sample_count": 76,
+      "prefix_cache_hit_rate_peak_while_active": 0.5394736842105263,
+      "prefix_cache_hit_rate_after": 0.5394736842105263,
+      "kv_cache_usage_peak_while_active": 0.005225142154602791,
+      "sampling_errors": []
+    },
+    {
+      "condition": "raw",
+      "design_id": 0,
+      "seed": 2023120101,
+      "elapsed_ms": 6744.695625995519,
+      "prompt_chars": 3308,
+      "prompt_tokens": 857,
+      "completion_tokens": 135,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //    2'd0: y = a + b;\n    //    2'd1: y = a - b;\n    //    2'd2: y = (a ^ b);\n    //    default: y = (a & b);\n    // endcase\n\nendmodule\n```",
+      "candidate_source": "module toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //    2'd0: y = a + b;\n    //    2'd1: y = a - b;\n    //    2'd2: y = (a ^ b);\n    //    default: y = (a & b);\n    // endcase\n\nendmodule",
+      "candidate_sha256": "c8d7fb0281e09c514ecffefeef22771e556b31d247211a5cbec2527f4934ac47",
+      "oracle": {
+        "compile_passed": true,
+        "oracle_passed": false,
+        "simulation_exit_code": 0,
+        "simulation_output": "FAIL a=0 b=1 op=0 got=0 expected=1\nFAIL a=0 b=2 op=0 got=0 expected=2\nFAIL a=0 b=3 op=0 got=0 expected=3\nFAIL a=0 b=4 op=0 got=0 expected=4\nFAIL a=0 b=5 op=0 got=0 expected=5\nFAIL a=0 b=6 op=0 got=0 expected=6\nFAIL a=0 b=7 op=0 got=0 expected=7\nFAIL a=0 b=8 op=0 got=0 expected=8\nFAIL a=0 b=9 op=0 got=0 expected=9\nFAIL a=0 b=10 op=0 got=0 expected=10\nFAIL toy_alu_quality variant=0 failures=255070 checks=262144\n- /home/pranav/is/chia/toy_design/toy_alu_quality_tb.sv:84: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01\n- Verilator: $finish at 262us; walltime 0.038 s; speed 6.861 ms/s\n- Verilator: cpu 0.038 s on 1 threads; alloced 89 MB\n"
+      },
+      "active_metric_sample_count": 60,
+      "prefix_cache_hit_rate_peak_while_active": 0.6585365853658537,
+      "prefix_cache_hit_rate_after": 0.6585365853658537,
+      "kv_cache_usage_peak_while_active": 0.009528200399569697,
+      "sampling_errors": []
+    },
+    {
+      "condition": "compacted",
+      "design_id": 0,
+      "seed": 2023120101,
+      "elapsed_ms": 7020.718856998428,
+      "prompt_chars": 1024,
+      "prompt_tokens": 371,
+      "completion_tokens": 135,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //     2'd0: y = a + b;\n    //     2'd1: y = a - b;\n    //     2'd2: y = (a ^ b);\n    //     default: y = (a & b);\n    // endcase\n\nendmodule\n```",
+      "candidate_source": "module toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //     2'd0: y = a + b;\n    //     2'd1: y = a - b;\n    //     2'd2: y = (a ^ b);\n    //     default: y = (a & b);\n    // endcase\n\nendmodule",
+      "candidate_sha256": "c631b45c8c6867b44b55feebbfd041cdf06dea6f2fc3e4cbb7f8a2241ce91459",
+      "oracle": {
+        "compile_passed": true,
+        "oracle_passed": false,
+        "simulation_exit_code": 0,
+        "simulation_output": "FAIL a=0 b=1 op=0 got=0 expected=1\nFAIL a=0 b=2 op=0 got=0 expected=2\nFAIL a=0 b=3 op=0 got=0 expected=3\nFAIL a=0 b=4 op=0 got=0 expected=4\nFAIL a=0 b=5 op=0 got=0 expected=5\nFAIL a=0 b=6 op=0 got=0 expected=6\nFAIL a=0 b=7 op=0 got=0 expected=7\nFAIL a=0 b=8 op=0 got=0 expected=8\nFAIL a=0 b=9 op=0 got=0 expected=9\nFAIL a=0 b=10 op=0 got=0 expected=10\nFAIL toy_alu_quality variant=0 failures=255070 checks=262144\n- /home/pranav/is/chia/toy_design/toy_alu_quality_tb.sv:84: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01\n- Verilator: $finish at 262us; walltime 0.038 s; speed 6.789 ms/s\n- Verilator: cpu 0.039 s on 1 threads; alloced 89 MB\n"
+      },
+      "active_metric_sample_count": 62,
+      "prefix_cache_hit_rate_peak_while_active": 0.692982456140351,
+      "prefix_cache_hit_rate_after": 0.692982456140351,
+      "kv_cache_usage_peak_while_active": 0.004917780851390829,
+      "sampling_errors": []
+    },
+    {
+      "condition": "raw",
+      "design_id": 1,
+      "seed": 2023112011,
+      "elapsed_ms": 8813.305556002888,
+      "prompt_chars": 3307,
+      "prompt_tokens": 857,
+      "completion_tokens": 167,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //    2'd0: y = {1'b0, a} + {1'b0, b};\n    //    2'd1: y = {1'b0, (a ^ b)};\n    //    2'd2: y = {1'b0, (a | b)};\n    //    default: y = {1'b0, a} - {1'b0, b};\n    // endcase\n\nendmodule\n```",
+      "candidate_source": "module toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //    2'd0: y = {1'b0, a} + {1'b0, b};\n    //    2'd1: y = {1'b0, (a ^ b)};\n    //    2'd2: y = {1'b0, (a | b)};\n    //    default: y = {1'b0, a} - {1'b0, b};\n    // endcase\n\nendmodule",
+      "candidate_sha256": "7d496de81b7c3fce2f77d362d9bf22eeb966a03560bccb0291132631dd211940",
+      "oracle": {
+        "compile_passed": true,
+        "oracle_passed": false,
+        "simulation_exit_code": 0,
+        "simulation_output": "FAIL a=0 b=1 op=0 got=0 expected=1\nFAIL a=0 b=2 op=0 got=0 expected=2\nFAIL a=0 b=3 op=0 got=0 expected=3\nFAIL a=0 b=4 op=0 got=0 expected=4\nFAIL a=0 b=5 op=0 got=0 expected=5\nFAIL a=0 b=6 op=0 got=0 expected=6\nFAIL a=0 b=7 op=0 got=0 expected=7\nFAIL a=0 b=8 op=0 got=0 expected=8\nFAIL a=0 b=9 op=0 got=0 expected=9\nFAIL a=0 b=10 op=0 got=0 expected=10\nFAIL toy_alu_quality variant=1 failures=261630 checks=262144\n- /home/pranav/is/chia/toy_design/toy_alu_quality_tb.sv:84: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01\n- Verilator: $finish at 262us; walltime 0.038 s; speed 6.750 ms/s\n- Verilator: cpu 0.039 s on 1 threads; alloced 89 MB\n"
+      },
+      "active_metric_sample_count": 73,
+      "prefix_cache_hit_rate_peak_while_active": 0.701067615658363,
+      "prefix_cache_hit_rate_after": 0.701067615658363,
+      "kv_cache_usage_peak_while_active": 0.009835561702781659,
+      "sampling_errors": []
+    },
+    {
+      "condition": "compacted",
+      "design_id": 1,
+      "seed": 2023112011,
+      "elapsed_ms": 9008.327530005772,
+      "prompt_chars": 1023,
+      "prompt_tokens": 371,
+      "completion_tokens": 167,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //    2'd0: y = {1'b0, a} + {1'b0, b};\n    //    2'd1: y = {1'b0, (a ^ b)};\n    //    2'd2: y = {1'b0, (a | b)};\n    //    default: y = {1'b0, a} - {1'b0, b};\n    // endcase\n\nendmodule\n```",
+      "candidate_source": "module toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //    2'd0: y = {1'b0, a} + {1'b0, b};\n    //    2'd1: y = {1'b0, (a ^ b)};\n    //    2'd2: y = {1'b0, (a | b)};\n    //    default: y = {1'b0, a} - {1'b0, b};\n    // endcase\n\nendmodule",
+      "candidate_sha256": "7d496de81b7c3fce2f77d362d9bf22eeb966a03560bccb0291132631dd211940",
+      "oracle": {
+        "compile_passed": true,
+        "oracle_passed": false,
+        "simulation_exit_code": 0,
+        "simulation_output": "FAIL a=0 b=1 op=0 got=0 expected=1\nFAIL a=0 b=2 op=0 got=0 expected=2\nFAIL a=0 b=3 op=0 got=0 expected=3\nFAIL a=0 b=4 op=0 got=0 expected=4\nFAIL a=0 b=5 op=0 got=0 expected=5\nFAIL a=0 b=6 op=0 got=0 expected=6\nFAIL a=0 b=7 op=0 got=0 expected=7\nFAIL a=0 b=8 op=0 got=0 expected=8\nFAIL a=0 b=9 op=0 got=0 expected=9\nFAIL a=0 b=10 op=0 got=0 expected=10\nFAIL toy_alu_quality variant=1 failures=261630 checks=262144\n- /home/pranav/is/chia/toy_design/toy_alu_quality_tb.sv:84: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01\n- Verilator: $finish at 262us; walltime 0.037 s; speed 7.009 ms/s\n- Verilator: cpu 0.037 s on 1 threads; alloced 89 MB\n"
+      },
+      "active_metric_sample_count": 75,
+      "prefix_cache_hit_rate_peak_while_active": 0.6743421052631579,
+      "prefix_cache_hit_rate_after": 0.6743421052631579,
+      "kv_cache_usage_peak_while_active": 0.005225142154602791,
+      "sampling_errors": []
+    },
+    {
+      "condition": "raw",
+      "design_id": 1,
+      "seed": 2023112018,
+      "elapsed_ms": 13935.3282650045,
+      "prompt_chars": 3307,
+      "prompt_tokens": 857,
+      "completion_tokens": 256,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // y = a + b;\n    // y = a ^ b;\n    // y = a | b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n",
+      "candidate_source": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // y = a + b;\n    // y = a ^ b;\n    // y = a | b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;\n    // y = a - b;",
+      "candidate_sha256": "1a7ac4338301b95def6d72474a659a54c948aa8c757e4825ba6d337ee6e31366",
+      "oracle": {
+        "compile_passed": false,
+        "oracle_passed": false,
+        "failure": "Verilator compilation failed",
+        "compile_log_tail": "%Error: /tmp/chia-alu-quality-vzeyr8bi/candidate.sv:1:1: Define or directive not defined: '`systemverilog'\n    1 | `systemverilog\n      | ^~~~~~~~~~~~~~\n%Error: /tmp/chia-alu-quality-vzeyr8bi/candidate.sv:7:2: syntax error, unexpected end of file\n    7 | );\n      |  ^\n%Error: Cannot continue\n"
+      },
+      "active_metric_sample_count": 126,
+      "prefix_cache_hit_rate_peak_while_active": 0.7226890756302522,
+      "prefix_cache_hit_rate_after": 0.7226890756302522,
+      "kv_cache_usage_peak_while_active": 0.010757645612417432,
+      "sampling_errors": []
+    },
+    {
+      "condition": "compacted",
+      "design_id": 1,
+      "seed": 2023112018,
+      "elapsed_ms": 9789.183877997857,
+      "prompt_chars": 1023,
+      "prompt_tokens": 371,
+      "completion_tokens": 175,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // y = a + b;\n    // y = a ^ b;\n    // y = a | b;\n    // y = a - b;\n\n    // Example implementation\n    // y = a + b;\n    // y = a ^ b;\n    // y = a | b;\n    // y = a - b;\n\n    // Example implementation\n    // y = a + b;\n    // y = a ^ b;\n    // y = a | b;\n    // y = a - b;\n\nendmodule\n```",
+      "candidate_source": "module toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // y = a + b;\n    // y = a ^ b;\n    // y = a | b;\n    // y = a - b;\n\n    // Example implementation\n    // y = a + b;\n    // y = a ^ b;\n    // y = a | b;\n    // y = a - b;\n\n    // Example implementation\n    // y = a + b;\n    // y = a ^ b;\n    // y = a | b;\n    // y = a - b;\n\nendmodule",
+      "candidate_sha256": "b245035463ebc2aa492bf56582bf3246fd0ff4a349c2193f83dc7713ee6fe748",
+      "oracle": {
+        "compile_passed": true,
+        "oracle_passed": false,
+        "simulation_exit_code": 0,
+        "simulation_output": "FAIL a=0 b=1 op=0 got=0 expected=1\nFAIL a=0 b=2 op=0 got=0 expected=2\nFAIL a=0 b=3 op=0 got=0 expected=3\nFAIL a=0 b=4 op=0 got=0 expected=4\nFAIL a=0 b=5 op=0 got=0 expected=5\nFAIL a=0 b=6 op=0 got=0 expected=6\nFAIL a=0 b=7 op=0 got=0 expected=7\nFAIL a=0 b=8 op=0 got=0 expected=8\nFAIL a=0 b=9 op=0 got=0 expected=9\nFAIL a=0 b=10 op=0 got=0 expected=10\nFAIL toy_alu_quality variant=1 failures=261630 checks=262144\n- /home/pranav/is/chia/toy_design/toy_alu_quality_tb.sv:84: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01\n- Verilator: $finish at 262us; walltime 0.038 s; speed 6.861 ms/s\n- Verilator: cpu 0.038 s on 1 threads; alloced 89 MB\n"
+      },
+      "active_metric_sample_count": 90,
+      "prefix_cache_hit_rate_peak_while_active": 0.7394736842105263,
+      "prefix_cache_hit_rate_after": 0.7394736842105263,
+      "kv_cache_usage_peak_while_active": 0.005225142154602791,
+      "sampling_errors": []
+    },
+    {
+      "condition": "raw",
+      "design_id": 1,
+      "seed": 2023120101,
+      "elapsed_ms": 6537.064194999402,
+      "prompt_chars": 3307,
+      "prompt_tokens": 857,
+      "completion_tokens": 133,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //    2'd0: y = a + b;\n    //    2'd1: y = a ^ b;\n    //    2'd2: y = a | b;\n    //    default: y = a - b;\n    // endcase\n\nendmodule\n```",
+      "candidate_source": "module toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //    2'd0: y = a + b;\n    //    2'd1: y = a ^ b;\n    //    2'd2: y = a | b;\n    //    default: y = a - b;\n    // endcase\n\nendmodule",
+      "candidate_sha256": "37c5f395f9ef46b4251c7d49621938ececeab7af8bc2cd2259069a67128b1845",
+      "oracle": {
+        "compile_passed": true,
+        "oracle_passed": false,
+        "simulation_exit_code": 0,
+        "simulation_output": "FAIL a=0 b=1 op=0 got=0 expected=1\nFAIL a=0 b=2 op=0 got=0 expected=2\nFAIL a=0 b=3 op=0 got=0 expected=3\nFAIL a=0 b=4 op=0 got=0 expected=4\nFAIL a=0 b=5 op=0 got=0 expected=5\nFAIL a=0 b=6 op=0 got=0 expected=6\nFAIL a=0 b=7 op=0 got=0 expected=7\nFAIL a=0 b=8 op=0 got=0 expected=8\nFAIL a=0 b=9 op=0 got=0 expected=9\nFAIL a=0 b=10 op=0 got=0 expected=10\nFAIL toy_alu_quality variant=1 failures=261630 checks=262144\n- /home/pranav/is/chia/toy_design/toy_alu_quality_tb.sv:84: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01\n- Verilator: $finish at 262us; walltime 0.037 s; speed 6.893 ms/s\n- Verilator: cpu 0.038 s on 1 threads; alloced 89 MB\n"
+      },
+      "active_metric_sample_count": 58,
+      "prefix_cache_hit_rate_peak_while_active": 0.7713625866050808,
+      "prefix_cache_hit_rate_after": 0.7713625866050808,
+      "kv_cache_usage_peak_while_active": 0.009528200399569697,
+      "sampling_errors": []
+    },
+    {
+      "condition": "compacted",
+      "design_id": 1,
+      "seed": 2023120101,
+      "elapsed_ms": 7605.016443005297,
+      "prompt_chars": 1023,
+      "prompt_tokens": 371,
+      "completion_tokens": 147,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //     2'd0: y = a + b;\n    //     2'd1: y = a ^ b;\n    //     2'd2: y = a | b;\n    //     2'd3: y = a - b;\n    //     default: y = a - b;\n    // endcase\n\nendmodule\n```",
+      "candidate_source": "module toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //     2'd0: y = a + b;\n    //     2'd1: y = a ^ b;\n    //     2'd2: y = a | b;\n    //     2'd3: y = a - b;\n    //     default: y = a - b;\n    // endcase\n\nendmodule",
+      "candidate_sha256": "6e9fe98ad3f4318e747b343d7ab66560dcc3f48dc350c32bf0ea4e69b3d68c3f",
+      "oracle": {
+        "compile_passed": true,
+        "oracle_passed": false,
+        "simulation_exit_code": 0,
+        "simulation_output": "FAIL a=0 b=1 op=0 got=0 expected=1\nFAIL a=0 b=2 op=0 got=0 expected=2\nFAIL a=0 b=3 op=0 got=0 expected=3\nFAIL a=0 b=4 op=0 got=0 expected=4\nFAIL a=0 b=5 op=0 got=0 expected=5\nFAIL a=0 b=6 op=0 got=0 expected=6\nFAIL a=0 b=7 op=0 got=0 expected=7\nFAIL a=0 b=8 op=0 got=0 expected=8\nFAIL a=0 b=9 op=0 got=0 expected=9\nFAIL a=0 b=10 op=0 got=0 expected=10\nFAIL toy_alu_quality variant=1 failures=261630 checks=262144\n- /home/pranav/is/chia/toy_design/toy_alu_quality_tb.sv:84: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01\n- Verilator: $finish at 262us; walltime 0.037 s; speed 6.943 ms/s\n- Verilator: cpu 0.038 s on 1 threads; alloced 89 MB\n"
+      },
+      "active_metric_sample_count": 68,
+      "prefix_cache_hit_rate_peak_while_active": 0.7828947368421053,
+      "prefix_cache_hit_rate_after": 0.7828947368421053,
+      "kv_cache_usage_peak_while_active": 0.005071461502996755,
+      "sampling_errors": []
+    },
+    {
+      "condition": "raw",
+      "design_id": 2,
+      "seed": 2023112011,
+      "elapsed_ms": 14740.103399999498,
+      "prompt_chars": 3308,
+      "prompt_tokens": 857,
+      "completion_tokens": 256,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //    2'd0: y = {1'b0, (a & b)};\n    //    2'd1: y = {1'b0, a} + {1'b0, b};\n    //    2'd2: y = {1'b0, a} - {1'b0, b};\n    //    default: y = {1'b0, (a ^ b)};\n    // endcase\n\n    // Placeholder for the ALU logic\n    logic [8:0] result;\n\n    // Implement the ALU logic here\n    // Example:\n    // result = a & b;\n    // result = a + b;\n    // result = a - b;\n    // result = a ^ b;\n    // result = a ^ b;\n    // result = a ^ b;\n    // result = a ^ b;\n    // result = a ^ b",
+      "candidate_source": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //    2'd0: y = {1'b0, (a & b)};\n    //    2'd1: y = {1'b0, a} + {1'b0, b};\n    //    2'd2: y = {1'b0, a} - {1'b0, b};\n    //    default: y = {1'b0, (a ^ b)};\n    // endcase\n\n    // Placeholder for the ALU logic\n    logic [8:0] result;\n\n    // Implement the ALU logic here\n    // Example:\n    // result = a & b;\n    // result = a + b;\n    // result = a - b;\n    // result = a ^ b;\n    // result = a ^ b;\n    // result = a ^ b;\n    // result = a ^ b;\n    // result = a ^ b",
+      "candidate_sha256": "b884aaf2c497c0a5b057ce03d83f96d70f30f8b81c6f76536eea71edd89ee7e2",
+      "oracle": {
+        "compile_passed": false,
+        "oracle_passed": false,
+        "failure": "Verilator compilation failed",
+        "compile_log_tail": "%Error: /tmp/chia-alu-quality-uw0e2e_q/candidate.sv:1:1: Define or directive not defined: '`systemverilog'\n    1 | `systemverilog\n      | ^~~~~~~~~~~~~~\n%Error: /tmp/chia-alu-quality-uw0e2e_q/candidate.sv:19:23: syntax error, unexpected end of file\n   19 |     logic [8:0] result;\n      |                       ^\n%Error: Cannot continue\n"
+      },
+      "active_metric_sample_count": 129,
+      "prefix_cache_hit_rate_peak_while_active": 0.7779960707269156,
+      "prefix_cache_hit_rate_after": 0.7779960707269156,
+      "kv_cache_usage_peak_while_active": 0.010757645612417432,
+      "sampling_errors": []
+    },
+    {
+      "condition": "compacted",
+      "design_id": 2,
+      "seed": 2023112011,
+      "elapsed_ms": 11109.531801994308,
+      "prompt_chars": 1024,
+      "prompt_tokens": 371,
+      "completion_tokens": 199,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //    2'd0: y = {1'b0, (a & b)};\n    //    2'd1: y = {1'b0, a} + {1'b0, b};\n    //    2'd2: y = {1'b0, a} - {1'b0, b};\n    //    default: y = {1'b0, (a ^ b)};\n    // endcase\n\n    // Placeholder for the ALU logic\n    // This is just a dummy implementation for the purpose of this example\n    assign y = a ^ b;\n\nendmodule\n```",
+      "candidate_source": "module toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //    2'd0: y = {1'b0, (a & b)};\n    //    2'd1: y = {1'b0, a} + {1'b0, b};\n    //    2'd2: y = {1'b0, a} - {1'b0, b};\n    //    default: y = {1'b0, (a ^ b)};\n    // endcase\n\n    // Placeholder for the ALU logic\n    // This is just a dummy implementation for the purpose of this example\n    assign y = a ^ b;\n\nendmodule",
+      "candidate_sha256": "2c9a099a48b51a20eff7e812f32f99ffffbd7dfb835e037d1b0eb94874cba954",
+      "oracle": {
+        "compile_passed": true,
+        "oracle_passed": false,
+        "simulation_exit_code": 0,
+        "simulation_output": "FAIL a=0 b=1 op=0 got=1 expected=0\nFAIL a=0 b=2 op=0 got=2 expected=0\nFAIL a=0 b=3 op=0 got=3 expected=0\nFAIL a=0 b=4 op=0 got=4 expected=0\nFAIL a=0 b=5 op=0 got=5 expected=0\nFAIL a=0 b=6 op=0 got=6 expected=0\nFAIL a=0 b=7 op=0 got=7 expected=0\nFAIL a=0 b=8 op=0 got=8 expected=0\nFAIL a=0 b=9 op=0 got=9 expected=0\nFAIL a=0 b=10 op=0 got=10 expected=0\nFAIL toy_alu_quality variant=2 failures=183485 checks=262144\n- /home/pranav/is/chia/toy_design/toy_alu_quality_tb.sv:84: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01\n- Verilator: $finish at 262us; walltime 0.039 s; speed 6.616 ms/s\n- Verilator: cpu 0.040 s on 1 threads; alloced 89 MB\n"
+      },
+      "active_metric_sample_count": 96,
+      "prefix_cache_hit_rate_peak_while_active": 0.7593984962406015,
+      "prefix_cache_hit_rate_after": 0.7593984962406015,
+      "kv_cache_usage_peak_while_active": 0.0055325034578146415,
+      "sampling_errors": []
+    },
+    {
+      "condition": "raw",
+      "design_id": 2,
+      "seed": 2023112018,
+      "elapsed_ms": 12600.20999799599,
+      "prompt_chars": 3308,
+      "prompt_tokens": 857,
+      "completion_tokens": 256,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // y = a ^ b;\n    // y = a + b;\n    // y = a - b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a + b;\n    // y = a - b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a + b;\n    // y = a - b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a + b;\n    // y = a - b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a + b;\n    // y = a - b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a + b;\n    // y = a - b;\n    // y = a & b;\n",
+      "candidate_source": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // y = a ^ b;\n    // y = a + b;\n    // y = a - b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a + b;\n    // y = a - b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a + b;\n    // y = a - b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a + b;\n    // y = a - b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a + b;\n    // y = a - b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a + b;\n    // y = a - b;\n    // y = a & b;",
+      "candidate_sha256": "6c18550c079a68c164204b97da096ee17e27bb6557dc3b33b266ffe8f7855654",
+      "oracle": {
+        "compile_passed": false,
+        "oracle_passed": false,
+        "failure": "Verilator compilation failed",
+        "compile_log_tail": "%Error: /tmp/chia-alu-quality-9fgm4ra9/candidate.sv:1:1: Define or directive not defined: '`systemverilog'\n    1 | `systemverilog\n      | ^~~~~~~~~~~~~~\n%Error: /tmp/chia-alu-quality-9fgm4ra9/candidate.sv:7:2: syntax error, unexpected end of file\n    7 | );\n      |  ^\n%Error: Cannot continue\n"
+      },
+      "active_metric_sample_count": 114,
+      "prefix_cache_hit_rate_peak_while_active": 0.7811965811965812,
+      "prefix_cache_hit_rate_after": 0.7811965811965812,
+      "kv_cache_usage_peak_while_active": 0.010757645612417432,
+      "sampling_errors": []
+    },
+    {
+      "condition": "compacted",
+      "design_id": 2,
+      "seed": 2023112018,
+      "elapsed_ms": 13160.49448800186,
+      "prompt_chars": 1024,
+      "prompt_tokens": 371,
+      "completion_tokens": 256,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // y = a & b;\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a ^ b;\n\n    // Example implementation\n    // y = a & b;\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a ^ b;\n\n    // Example implementation\n    // y = a & b;\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a ^ b;\n\n    // Example implementation\n    // y = a & b;\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a ^ b;\n\n    // Example implementation\n    // y = a & b;\n    // y =",
+      "candidate_source": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // y = a & b;\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a ^ b;\n\n    // Example implementation\n    // y = a & b;\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a ^ b;\n\n    // Example implementation\n    // y = a & b;\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a ^ b;\n\n    // Example implementation\n    // y = a & b;\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a ^ b;\n\n    // Example implementation\n    // y = a & b;\n    // y =",
+      "candidate_sha256": "2a1040538aadc26562d495d2f8efef57feb12f7a2d5b9abeb6b3c328604b9c0a",
+      "oracle": {
+        "compile_passed": false,
+        "oracle_passed": false,
+        "failure": "Verilator compilation failed",
+        "compile_log_tail": "%Error: /tmp/chia-alu-quality-smb79e45/candidate.sv:1:1: Define or directive not defined: '`systemverilog'\n    1 | `systemverilog\n      | ^~~~~~~~~~~~~~\n%Error: /tmp/chia-alu-quality-smb79e45/candidate.sv:7:2: syntax error, unexpected end of file\n    7 | );\n      |  ^\n%Error: Cannot continue\n"
+      },
+      "active_metric_sample_count": 121,
+      "prefix_cache_hit_rate_peak_while_active": 0.7894736842105263,
+      "prefix_cache_hit_rate_after": 0.7894736842105263,
+      "kv_cache_usage_peak_while_active": 0.005993545412632528,
+      "sampling_errors": []
+    },
+    {
+      "condition": "raw",
+      "design_id": 2,
+      "seed": 2023120101,
+      "elapsed_ms": 13168.645992001984,
+      "prompt_chars": 3308,
+      "prompt_tokens": 857,
+      "completion_tokens": 256,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //    2'd0: y = {1'b0, (a & b)};\n    //    2'd1: y = {1'b0, a} + {1'b0, b};\n    //    2'd2: y = {1'b0, a} - {1'b0, b};\n    //    default: y = {1'b0, (a ^ b)};\n    // endcase\n\n    // Example implementation\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a ^ b;\n\n    // Example implementation\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a ^ b;\n\n    // Example implementation",
+      "candidate_source": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //    2'd0: y = {1'b0, (a & b)};\n    //    2'd1: y = {1'b0, a} + {1'b0, b};\n    //    2'd2: y = {1'b0, a} - {1'b0, b};\n    //    default: y = {1'b0, (a ^ b)};\n    // endcase\n\n    // Example implementation\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a & b;\n    // y = a ^ b;\n    // y = a ^ b;\n\n    // Example implementation\n    // y = a + b;\n    // y = a - b;\n    // y = a ^ b;\n    // y = a ^ b;\n\n    // Example implementation",
+      "candidate_sha256": "f13a24797a3260056b1be7bd7c9ad739a4f88e471e92164d41f39abdbfe50439",
+      "oracle": {
+        "compile_passed": false,
+        "oracle_passed": false,
+        "failure": "Verilator compilation failed",
+        "compile_log_tail": "%Error: /tmp/chia-alu-quality-mk3m2bpd/candidate.sv:1:1: Define or directive not defined: '`systemverilog'\n    1 | `systemverilog\n      | ^~~~~~~~~~~~~~\n%Error: /tmp/chia-alu-quality-mk3m2bpd/candidate.sv:7:2: syntax error, unexpected end of file\n    7 | );\n      |  ^\n%Error: Cannot continue\n"
+      },
+      "active_metric_sample_count": 121,
+      "prefix_cache_hit_rate_peak_while_active": 0.8063540090771558,
+      "prefix_cache_hit_rate_after": 0.8063540090771558,
+      "kv_cache_usage_peak_while_active": 0.010757645612417432,
+      "sampling_errors": []
+    },
+    {
+      "condition": "compacted",
+      "design_id": 2,
+      "seed": 2023120101,
+      "elapsed_ms": 11848.509898001794,
+      "prompt_chars": 1024,
+      "prompt_tokens": 371,
+      "completion_tokens": 220,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //     2'd0: y = {1'b0, (a & b)};\n    //     2'd1: y = {1'b0, a} + {1'b0, b};\n    //     2'd2: y = {1'b0, a} - {1'b0, b};\n    //     default: y = {1'b0, (a ^ b)};\n    // endcase\n\n    // Placeholder for the ALU logic\n    // This is just a dummy implementation for the purpose of this example\n    // In a real implementation, you would replace this with the actual logic\n    // for AND, addition, subtraction, and XOR operations\n\nendmodule\n```",
+      "candidate_source": "module toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n\n    // Implement the ALU logic here\n    // Example:\n    // case (op)\n    //     2'd0: y = {1'b0, (a & b)};\n    //     2'd1: y = {1'b0, a} + {1'b0, b};\n    //     2'd2: y = {1'b0, a} - {1'b0, b};\n    //     default: y = {1'b0, (a ^ b)};\n    // endcase\n\n    // Placeholder for the ALU logic\n    // This is just a dummy implementation for the purpose of this example\n    // In a real implementation, you would replace this with the actual logic\n    // for AND, addition, subtraction, and XOR operations\n\nendmodule",
+      "candidate_sha256": "3ea69f9944056b664dba33fbbb9caf0554ea6c601c33e919724e74020060d02f",
+      "oracle": {
+        "compile_passed": true,
+        "oracle_passed": false,
+        "simulation_exit_code": 0,
+        "simulation_output": "FAIL a=1 b=1 op=0 got=0 expected=1\nFAIL a=1 b=3 op=0 got=0 expected=1\nFAIL a=1 b=5 op=0 got=0 expected=1\nFAIL a=1 b=7 op=0 got=0 expected=1\nFAIL a=1 b=9 op=0 got=0 expected=1\nFAIL a=1 b=11 op=0 got=0 expected=1\nFAIL a=1 b=13 op=0 got=0 expected=1\nFAIL a=1 b=15 op=0 got=0 expected=1\nFAIL a=1 b=17 op=0 got=0 expected=1\nFAIL a=1 b=19 op=0 got=0 expected=1\nFAIL toy_alu_quality variant=2 failures=255070 checks=262144\n- /home/pranav/is/chia/toy_design/toy_alu_quality_tb.sv:84: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01\n- Verilator: $finish at 262us; walltime 0.041 s; speed 6.342 ms/s\n- Verilator: cpu 0.041 s on 1 threads; alloced 89 MB\n"
+      },
+      "active_metric_sample_count": 109,
+      "prefix_cache_hit_rate_peak_while_active": 0.8128654970760234,
+      "prefix_cache_hit_rate_after": 0.8128654970760234,
+      "kv_cache_usage_peak_while_active": 0.005686184109420678,
+      "sampling_errors": []
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "model": "/home/pranav/.cache/huggingface/models/Qwen2.5-0.5B-Instruct",
+  "task": "exact-copy control only; not an RTL generation quality result",
+  "seed": 77331,
+  "temperature": 0.1,
+  "max_tokens": 256,
+  "expected_module": "module toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n    always_comb begin\n        case (op)\n            2'd0: y = {1'b0, a} + {1'b0, b};\n            2'd1: y = {1'b0, a} - {1'b0, b};\n            2'd2: y = {1'b0, (a ^ b)};\n            default: y = {1'b0, (a & b)};\n        endcase\n    end\nendmodule",
+  "results": [
+    {
+      "condition": "raw",
+      "prompt_chars": 769,
+      "prompt_tokens": 271,
+      "completion_tokens": 152,
+      "elapsed_ms": 9152.832248997584,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n    always_comb begin\n        case (op)\n            2'd0: y = {1'b0, a} + {1'b0, b};\n            2'd1: y = {1'b0, a} - {1'b0, b};\n            2'd2: y = {1'b0, (a ^ b)};\n            default: y = {1'b0, (a & b)};\n        endcase\n    end\nendmodule\n```",
+      "candidate_sha256": "926d345269164f7f65ddee6ffef78aaa2dfad80136dae5891499237a7adab91e",
+      "exact_module_match": true,
+      "oracle": {
+        "compile_passed": true,
+        "oracle_passed": true,
+        "simulation_exit_code": 0,
+        "simulation_output": "PASS toy_alu_quality variant=0 checks=262144\n- /home/pranav/is/chia/toy_design/toy_alu_quality_tb.sv:84: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01\n- Verilator: $finish at 262us; walltime 0.035 s; speed 7.327 ms/s\n- Verilator: cpu 0.036 s on 1 threads; alloced 89 MB\n"
+      },
+      "prefix_cache_hit_rate_after": 0.0,
+      "sampling_errors": []
+    },
+    {
+      "condition": "compacted",
+      "prompt_chars": 728,
+      "prompt_tokens": 251,
+      "completion_tokens": 152,
+      "elapsed_ms": 9400.46645700204,
+      "response": "```systemverilog\nmodule toy_alu (\n    input logic [7:0] a,\n    input logic [7:0] b,\n    input logic [1:0] op,\n    output logic [8:0] y\n);\n    always_comb begin\n        case (op)\n            2'd0: y = {1'b0, a} + {1'b0, b};\n            2'd1: y = {1'b0, a} - {1'b0, b};\n            2'd2: y = {1'b0, (a ^ b)};\n            default: y = {1'b0, (a & b)};\n        endcase\n    end\nendmodule\n```",
+      "candidate_sha256": "926d345269164f7f65ddee6ffef78aaa2dfad80136dae5891499237a7adab91e",
+      "exact_module_match": true,
+      "oracle": {
+        "compile_passed": true,
+        "oracle_passed": true,
+        "simulation_exit_code": 0,
+        "simulation_output": "PASS toy_alu_quality variant=0 checks=262144\n- /home/pranav/is/chia/toy_design/toy_alu_quality_tb.sv:84: Verilog $finish\n- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01\n- Verilator: $finish at 262us; walltime 0.034 s; speed 7.499 ms/s\n- Verilator: cpu 0.035 s on 1 threads; alloced 89 MB\n"
+      },
+      "prefix_cache_hit_rate_after": 0.12903225806451613,
+      "sampling_errors": []
+    }
+  ]
+}
